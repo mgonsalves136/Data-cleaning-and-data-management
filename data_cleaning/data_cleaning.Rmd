@@ -1,0 +1,2610 @@
+---
+title: "DCDM_CW"
+output: html_document
+date: "2026-11-18"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown - Data Cleaning
+
+## 1. Introduction
+
+In this Markdown it lists the stages of data cleaning of the egressed CSV files. The aim was to inspect, standardise and clean the original CSV files to ensure the data is consistent, accurate, complete, unique and valid. The cleaning process addressed missing values, duplicate records, formatting issues and invalid data entries, whilst preserving the original information where possible.
+
+## 2. Packages and Files
+
+```{r}
+##load files
+files <- list.files(
+  "C:/Users/nirik/Downloads/Group16/group16_data/group16_data",
+  pattern = "\\.csv$",
+  full.names=TRUE
+)
+```
+
+## 3. Exploring Data
+
+```{r}
+#how many files there are
+length(files)
+
+#first 10 files
+head(files,10)
+
+#examine first file
+df<- read.csv(files[1])
+
+colnames(df)
+dim(df)
+head(df)
+tail(df)
+summary(df)
+
+#duplicated/missing details check
+colSums(is.na(df))
+sum(duplicated(df))
+```
+
+- We can see that there are no duplicate or missing values - the functions return 0
+
+  ## 4. Comparing Values - Structual
+
+```{r}
+reference_df <- read.csv(files[1])
+
+same_structure <- sapply(files, function(file)
+  {
+  df <- read.csv(file)
+  
+  identical(dim(df), dim(reference_df))&&
+    identical(colnames(df)[1],"gene_accession_id")&&
+    identical(df[[1]],reference_df[[1]])
+})
+
+sum(same_structure)
+all(same_structure)
+```
+
+We found out only 29873 files follow the same structure, also we use gene_accession_id as each CSV has a different gene accession ID.
+
+4 files don't match
+
+#### Analysing the 4 Files
+
+```{r}
+diff_files <- files[!same_structure]
+
+length(diff_files)
+diff_files
+
+##idenitfy the differences
+
+for(file in diff_files){
+  
+  df<- read.csv(file)
+  cat("Files", basename(file), "\n")
+  cat("Dimension", dim(df), "\n")
+  cat("Column names", colnames(df), "\n")
+  cat("First column value:")
+  print(df[[1]])}
+
+```
+
+#### Spotting Errors
+
++---------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| File                | Error                                                                                                                                                      |
++=====================+============================================================================================================================================================+
+| ```                 | ```                                                                                                                                                        |
+| 1. an1015568972.csv | "lacz_liverexpression\nlacz_lung,expression\nlacz_skeletal_muscle,No data\nlacz_skin,expression\nlacz_vascular_system,No data\nanalysis_id,an1015568972\n" |
+| ```                 |                                                                                                                                                            |
+|                     | - fields are in the same row                                                                                                                               |
+|                     | ```                                                                                                                                                        |
++---------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| ```                 | ```                                                                                                                                                        |
+| 2. an5971936128.csv | "lacz_skeletal_muscle\t\tno expres!sion"                                                                                                                   |
+| ```                 | ```                                                                                                                                                        |
+|                     |                                                                                                                                                            |
+|                     | \- field name is formatted differently                                                                                                                     |
++---------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| ```                 | -only has 3 rows                                                                                                                                           |
+| 3. an5975251456.csv |                                                                                                                                                            |
+| ```                 |                                                                                                                                                            |
++---------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| ```                 | ```                                                                                                                                                        |
+| 4. an8081897849.csv | "blood"                "brain" "colon"                "eye"                  "heart"                                                                       |
+| ```                 | ```                                                                                                                                                        |
+|                     |                                                                                                                                                            |
+|                     | \- inconsistent field names                                                                                                                                |
++---------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+##### File 1: an1015568972.csv
+
+```{r}
+file_1 <- readLines(diff_files[1])
+cat(file_1, sep = "\n")
+```
+
++----------------------------+---------------+
+| Field                      | Error         |
++============================+===============+
+| ```                        | Missing Value |
+| "lacz_blood",NA            |               |
+| ```                        |               |
++----------------------------+---------------+
+| ```                        | Extra \#      |
+| "lacz_eye","expres#sion"   |               |
+| ```                        |               |
++----------------------------+---------------+
+| ```                        | Extra !       |
+| "lacz_heart","ex!pression" |               |
+| ```                        |               |
++----------------------------+---------------+
+| ```                        | Missing comma |
+| "lacz_liver"expression"    |               |
+| ```                        |               |
++----------------------------+---------------+
+
+##### File 2: an5971936128.csv
+
+```{r}
+file_2 <- readLines(diff_files[2])
+cat(file_2, sep = "\n")
+```
+
++-------------------------------+------------+--------------------------------------------------------------------------------------------+
+|                               |            |                                                                                            |
++===============================+============+============================================================================================+
+| # Field                       | # Error    |                                                                                            |
+|                               |            |                                                                                            |
+| ```                           | Extra !    |                                                                                            |
+| "lacz_liver","no ex!pression" |            |                                                                                            |
+| ```                           |            |                                                                                            |
++-------------------------------+------------+--------------------------------------------------------------------------------------------+
+|                               |            |                                                                                            |
++-------------------------------+------------+--------------------------------------------------------------------------------------------+
+|                               |            | `| Extra spaces instead of comma | "lacz_skeletal_muscle"        "no expres!sion" |` \| \| |
++-------------------------------+------------+--------------------------------------------------------------------------------------------+
+
+##### File 3: an5975251456.csv
+
+```{r}
+file_3 <- readLines(diff_files[3])
+cat(file_3, sep = "\n")
+```
+
++---------------------------------+------------------------+
+| Field                           | Error                  |
++=================================+========================+
+| ```                             | Incomplete/Missing Row |
+| "                               |                        |
+| ```                             |                        |
++---------------------------------+------------------------+
+| Missing Fields - Dimensions 3 2 | 10 missing lines       |
++---------------------------------+------------------------+
+
+##### File 4: an8081897849.csv
+
+```{r}
+file_4 <- readLines(diff_files[4])
+cat(file_4, sep = "\n")
+```
+
++-----------------------------------------------------------------------------+-------------------------------------------------------------------+
+| Field                                                                       | Error                                                             |
++=============================================================================+===================================================================+
+| ```                                                                         | Field names don't match, especially when comparing to prior files |
+| "blood","No data" "brain","expression" "colon","No data" "eye","expression" |                                                                   |
+| ```                                                                         |                                                                   |
++-----------------------------------------------------------------------------+-------------------------------------------------------------------+
+| ```                                                                         | Extra %                                                           |
+| "lacz_kidney","expres%sion"                                                 |                                                                   |
+| "lacz_skin","exp.ression"                                                   | Extra .                                                           |
+| ```                                                                         |                                                                   |
++-----------------------------------------------------------------------------+-------------------------------------------------------------------+
+
+## 5. Analysing Data Quality
+
+##### Missing Data Checks
+
+```{r}
+missing_sum <- data.frame()
+errors<- character()
+
+for (file in files){
+  df <- tryCatch(read.csv(file), error=function(e){ ## error catching
+    errors<<- c(errors,basename(file))
+    return(NULL)
+  })
+  if(!is.null(df)){
+  missing_count<- colSums(is.na(df))
+  
+  missing_sum<- rbind(
+    missing_sum,
+    data.frame(
+      file = basename(file),
+      missing_values = sum(missing_count)
+    ))}
+}
+
+
+```
+
+```{r}
+sum(missing_sum$missing_values>0)
+sum(missing_sum$missing_values)
+
+```
+
+There are 4527 files that have missing values and there are 4,873 missing values
+
+```{r}
+missing_sum[
+  order(-missing_sum$missing_values),
+  
+][1:20,]
+```
+
+###### Missing Fields
+
+```{r}
+missing_field<- numeric()
+
+for (file in files){
+  df<- read.csv(file)
+  field_names<- df[[1]]
+  for (i in seq_along(field_names)){
+    field <- field_names[i]
+    if(is.na(field)|| field=="")next
+    if(is.na(df[[2]][i])){
+      if(field %in% names(missing_field)){
+        missing_field[field]<- missing_field[field]+1
+      }else{
+        missing_field[field] <- 1
+      }
+    }
+  }
+}
+sort(missing_field,decreasing = TRUE)
+```
+
+```{r}
+sum(missing_field)
+```
+
+Confirms that there are the same total number of missing values
+
+```{r}
+missing_values<- data.frame()
+for(file in files){
+  df<- read.csv(file)
+  missing_rows<- which(is.na(df[[2]]))
+  
+  if (length(missing_rows)>0){
+    missing_values <- rbind(
+      missing_values,
+      data.frame(
+        file=basename(file),
+        field = df[[1]][missing_rows]
+      )
+    )
+  }
+}
+head(missing_values,20)
+```
+
+###### Missing Values - Names
+
+Understanding how missing data/ unavailable information is represented in the dataset
+
+```{r}
+missing_categories<-c("No data", "no data", "tissue not available")
+
+category_count <- numeric(length(missing_categories))
+names(category_count)<- missing_categories
+
+for (file in files){
+  df<- read.csv(file)
+  for (i in seq_along(df[[2]])){
+    value <- df[[2]][i]
+    
+    if(!is.na(value) && value %in% missing_categories){
+      category_count[value]<- category_count[value]+1
+    }
+                
+  }
+}
+category_count
+```
+
+###### Fields that contain the 3 types of text
+
+```{r}
+missing_by_cat <- numeric()
+
+for(file in files){
+  df <- read.csv(file)
+
+field_names<-df[[1]]
+values <- df[[2]]
+
+for(i in seq_along(values)){
+  
+  field <- field_names[i]
+  value <- values[i]
+  
+  if(!is.na(value)&& value %in% c("No data", "no data", "tissue not available")){
+  category <- paste(field,value,sep= " - ")
+  
+  if(category %in% names (missing_by_cat)){
+    missing_by_cat[category] <- missing_by_cat[category]+1
+  }else{
+    missing_by_cat[category]<- 1
+  }
+  }
+}
+}
+sort(missing_by_cat, decreasing = TRUE)
+```
+
+Overall: We have found out that unavailable information have been represented using text: no data, tissue not available (identified previously) and No data. But there may be other representations of unavailable data.
+
+###### Other Unavailable Data?
+
+```{r}
+unique_values <- character()
+
+for (file in files){
+  df <- read.csv(file)
+  values <-df[[2]]
+  values <- values[!is.na(values)]
+  
+  unique_values <- union(unique_values,values)
+}
+sort(unique_values)
+```
+
+```{r}
+length(unique_values)
+```
+
+67,426 unique values
+
+###### Tissue Values
+
+```{r}
+tissues <- c("lacz_blood","lacz_brain","lacz_colon","lacz_eye","lacz_heart","lacz_kidney","lacz_liver","lacz_lung","lacz_skeletal_muscle","lacz_skin","lacz_vascular_system")
+
+tissue_values <- character()
+
+for(file in files){
+  df<- read.csv(file)
+  selected <- df[[1]] %in% tissues
+  
+  tissue_values<- c(tissue_values, as.character(df[[2]][selected])
+  )
+}
+sort(table(tissue_values), decreasing=TRUE)
+```
+
+## 6. Validating Data against SOP
+
+##### Tissues
+
+```{r}
+valid_tissue<- c(
+  "No data", "ambiguous", "expression","imageOnly","no expression","tissue not available"
+  
+)
+
+invalid_tissue<- tissue_values[!is.na(tissue_values)&!(tissue_values %in% valid_tissue)]
+
+sort(table(invalid_tissue), decreasing = TRUE)
+```
+
+###### Standardise data
+
+\- to compare values that are not spelling and punctuation
+
+```{r}
+standardise_tissue <- tolower(
+  gsub("[^[:alnum:]]", "", trimws(tissue_values))
+)
+
+valid_tissue_standardise <- tolower(
+  gsub("[^[:alnum:]]", "",valid_tissue)
+
+  
+)
+unmatched_val <- standardise_tissue[
+  !is.na(standardise_tissue) & !(standardise_tissue %in% valid_tissue_standardise)
+]
+sort (table(unmatched_val), decreasing = TRUE)
+sort (table(standardise_tissue), decreasing = TRUE)
+```
+
+All tissue values match one of the SOP values
+
+Check original variation to see changes - (CHECKS)
+
+```{r}
+for (value in valid_tissue_standardise){
+  cat("/n" , value, "/n")
+  
+  normalised_value<- gsub("[^[:alnum:]]", "",value)
+  
+  original_value <- tissue_values[
+  tolower(gsub("[^[:alnum:]]", "", trimws(tissue_values))) == normalised_value 
+  ]
+  
+  print(sort(table(original_value), decreasing= TRUE))
+}
+length(unmatched_val)
+
+```
+
+###### Count of NA - TISSUE
+
+```{r}
+sum(is.na(tissue_values))
+sum(is.na(standardise_tissue))
+```
+
+##### Mouse Life Stage
+
+###### Extracting mouse life stage
+
+```{r}
+mouse_life <- character()
+
+for(file in files){
+  df<- read.csv(file)
+  selected <- df[[1]] == "mouse_life_stage"
+  
+  mouse_life <- c(mouse_life, as.character(df[[2]][selected]))
+}
+
+sort(table(mouse_life), decreasing = TRUE)
+length(mouse_life)
+```
+
+```{r}
+class(mouse_life)
+```
+
+###### Invalid values - Mouse Life
+
+```{r}
+valid_mouse_life <- c("E12.5","E15.5","E18.5", "E9.5", "Early adult", "Late adult", "Middle aged adult")
+
+invalid_mouse_life <- mouse_life[
+  !is.na(mouse_life)& !(mouse_life %in% valid_mouse_life)
+]
+
+sort(table(invalid_mouse_life), decreasing= TRUE)
+length(invalid_mouse_life)
+```
+
+###### Standardise Mouse Life
+
+```{r}
+standardise_mouse_life <- tolower(
+  gsub("[^[:alnum:]]", "", trimws(mouse_life))
+)
+
+valid_mouse_life_standardise<- tolower(
+  gsub("[^[:alnum:]]", "",valid_mouse_life)
+)
+
+unmatched_mouse_life <- standardise_mouse_life[
+  !is.na(standardise_mouse_life)& !(standardise_mouse_life %in% valid_mouse_life_standardise)
+]
+
+length(unmatched_mouse_life)
+sort(table(standardise_mouse_life), decreasing= TRUE)
+length(standardise_mouse_life)
+
+```
+
+All mouse_life data can be mapped to one of the SOPS, and the standardisation process retained all 29,876 entries
+
+###### Count of NA - Mouse life
+
+```{r}
+sum(is.na(mouse_life))
+sum(is.na(standardise_mouse_life))
+```
+
+##### Gene Symbol
+
+###### Extracting Gene Symbol
+
+```{r}
+gene_symbol <- character()
+
+for(file in files){
+  df<- read.csv(file)
+  selected <- df[[1]] == "gene_symbol"
+  
+  gene_symbol <- c(gene_symbol, as.character(df[[2]][selected]))
+}
+
+sort(table(gene_symbol), decreasing = TRUE)
+length(gene_symbol)
+```
+
+###### Minimum and Max Length
+
+```{r}
+range(nchar(gene_symbol), na.rm = TRUE)
+class(gene_symbol)
+```
+
+The range is 1-13
+
+###### Identify Values Outside Permitted Length
+
+```{r}
+invalid_gene_length <- gene_symbol[
+  !is.na(gene_symbol)& (nchar(gene_symbol)< 1 | nchar(gene_symbol)>13)
+]
+
+
+sort(table(invalid_gene_length), decreasing = TRUE)
+length(invalid_gene_length)
+
+```
+
+12 of these have an extra character, but
+
+```         
+1700029H14Rik 
+```
+
+has an extra space
+
+Check for extra space
+
+```{r}
+gene_symbol[gene_symbol == "1700029H14Rik "]
+```
+
+Check for invalid length after removing the spaces
+
+- should be 17 now
+
+```{r}
+removed_space <- trimws(gene_symbol)
+invalid_removed_space <- removed_space[
+  !is.na(removed_space)& (nchar(removed_space)< 1 | nchar(removed_space)>13)
+]
+
+length(invalid_removed_space)
+
+
+```
+
+Found another length had a space
+
+###### Checking all of gene_symbol for punctuation errors
+
+```{r}
+gene_punctuation<- removed_space[
+  !is.na(removed_space)& !grepl("^[[:alnum:]]{1,13}$", removed_space)]
+  
+
+  length(gene_punctuation)
+  sort(table(gene_punctuation), decreasing= TRUE)
+```
+
+Removing Punctuation for valid lengths
+
+```{r}
+
+standardise_gene_symbol <-
+  gsub("[^[:alnum:]-]", "", removed_space)
+
+
+
+unmatched_gene_symbol <- standardise_gene_symbol[
+  !is.na(standardise_gene_symbol)& !grepl("^[[:alnum:]-]{1,13}$",standardise_gene_symbol)]
+
+
+length(unmatched_gene_symbol)
+sort(table(standardise_gene_symbol), decreasing= TRUE)
+length(standardise_gene_symbol)
+```
+
+```{r}
+unmatched_gene_symbol
+```
+
+```{r}
+removed_space[
+  !is.na(standardise_gene_symbol)& standardise_gene_symbol==""
+]
+removed_space[!is.na(standardise_gene_symbol)& standardise_gene_symbol== "1-700029H14Rik" ]
+```
+
+Confirms that this is an empty string - convert into NA when cleaning
+
+##### Allele Symbol
+
+Extracting Allele Symbol
+
+```{r}
+allele_symbol <- character()
+
+for(file in files){
+  df<- read.csv(file)
+  selected <- df[[1]] == "allele_symbol"
+  
+  allele_symbol <- c(allele_symbol, as.character(df[[2]][selected]))
+}
+
+sort(table(allele_symbol), decreasing = TRUE)
+length(allele_symbol)
+```
+
+It has 29876 allele symbol entries which is the same as the gene_symbol
+
+Checking for blank spaces/ missing values
+
+```{r}
+sum(is.na(allele_symbol))
+sum(allele_symbol=="", na.rm=TRUE)
+removed_space_allele <- trimws(allele_symbol)
+length(removed_space_allele)
+class(allele_symbol)
+
+```
+
+Identifying min and max length requirement
+
+```{r}
+invalid_allele_length <- removed_space_allele[
+  !is.na(removed_space_allele)& (nchar(removed_space_allele)< 10 | nchar(removed_space_allele)>35)
+]
+
+
+sort(table(invalid_allele_length), decreasing = TRUE)
+length(invalid_allele_length)
+```
+
+All non missing allele meet the requirement length
+
+###### Format
+
+```{r}
+invalid_brackets <- removed_space_allele[
+  !is.na(removed_space_allele)&
+    (
+      lengths(regmatches(removed_space_allele,gregexpr("<", removed_space_allele, fixed=TRUE)))!= lengths(regmatches(removed_space_allele,gregexpr(">", removed_space_allele, fixed=TRUE)
+    )))
+]
+sort(table(invalid_brackets), decreasing = TRUE)
+length(invalid_brackets)
+
+invalid_parenteses <- removed_space_allele[
+  !is.na(removed_space_allele)&
+    (
+      lengths(regmatches(removed_space_allele,gregexpr("(", removed_space_allele, fixed=TRUE)))!= lengths(regmatches(removed_space_allele,gregexpr(")", removed_space_allele, fixed=TRUE)
+      )))
+]
+sort(table(invalid_parenteses), decreasing = TRUE)
+length(invalid_parenteses)
+```
+
+###### gene_symbol and allele_symbol with no match
+
+```{r}
+valid_pairs <- !is.na(standardise_gene_symbol)&!is.na(removed_space_allele)& standardise_gene_symbol != "" & removed_space_allele != ""
+
+no_match <- removed_space_allele[ valid_pairs & !startsWith(removed_space_allele, standardise_gene_symbol)]
+
+sort(table(no_match),decreasing = TRUE)
+length(no_match)
+```
+
+There are lots that don't match (1559), this may be because be errors, therefore we need to standardise allele_symbol
+
+```{r}
+standardise_allele_symbol <- gsub("[^[:alnum:]]", "", removed_space_allele)
+
+valid_pairs <- !is.na(standardise_gene_symbol)&!is.na(standardise_allele_symbol)& standardise_gene_symbol != "" & standardise_allele_symbol != ""
+
+no_match <- standardise_allele_symbol[ valid_pairs & !startsWith(standardise_allele_symbol, standardise_gene_symbol)]
+
+sort(table(no_match),decreasing = TRUE)
+length(no_match)
+```
+
+Identifying the 2 that don't match
+
+```{r}
+removed_space[
+  valid_pairs& !startsWith(standardise_allele_symbol, standardise_gene_symbol)
+]
+
+removed_space_allele[valid_pairs& !startsWith(standardise_allele_symbol, standardise_gene_symbol)]
+```
+
+876 parenthesis
+
+###### Parenthesis issue
+
+```{r}
+length(unique(invalid_parenteses))
+
+sort(table(invalid_parenteses), decreasing = TRUE)[
+  sort(table(invalid_parenteses), decreasing = TRUE)>1
+]
+```
+
+There are 2 main issues - gene-name errors and allele errors
+
+```{r}
+open_brackets <- lengths(gregexpr("(", removed_space_allele,fixed =TRUE))
+close_brackets <- lengths(gregexpr(")", removed_space_allele,fixed =TRUE))
+
+table(ifelse(open_brackets > close_brackets, "more open brackets",
+        ifelse( close_brackets > open_brackets, "more closed brackets","equal")))
+```
+
+```{r}
+more_closed <- removed_space_allele[
+  !is.na(removed_space_allele)& close_brackets > open_brackets
+]
+sort(table(more_closed), decreasing =TRUE)
+length(more_closed)
+```
+
+Plan for cleaning: format the allele pattern and make sure to standardise
+
+##### Strain name
+
+```{r}
+strain_name <- character()
+
+for(file in files){
+  df<- read.csv(file)
+  selected <- df[[1]] == "strain_name"
+  
+  strain_name <- c(strain_name, as.character(df[[2]][selected]))
+}
+
+sort(table(strain_name), decreasing = TRUE)
+length(strain_name)
+```
+
+All strain values match
+
+Run the SOP checks
+
+```{r}
+sum(is.na(strain_name))
+range(nchar(strain_name), na.rm = TRUE)
+sum(nchar(strain_name)<3 | nchar(strain_name)>25, na.rm = TRUE)
+class(strain_name)
+```
+
+The min value is fine but the max value is +1.
+
+```{r}
+table(strain_name[nchar(strain_name)>25])
+```
+
+This is an allowed value by the SOP - but the max is 25
+
+##### Parameter Id
+
+```{r}
+parameter_stable_id <- character()
+
+for(file in files){
+  df<- read.csv(file)
+  selected <- df[[1]] == "parameter_stable_id"
+  
+  parameter_stable_id <- c(parameter_stable_id, as.character(df[[2]][selected]))
+}
+
+sort(table(parameter_stable_id), decreasing = TRUE)
+length(parameter_stable_id)
+```
+
+Parameter Checks
+
+```{r}
+sum(is.na(parameter_stable_id))
+range(nchar(parameter_stable_id), na.rm = TRUE)
+sum(nchar(parameter_stable_id)< 15 | nchar(parameter_stable_id)>20, na.rm = TRUE)
+class(parameter_stable_id)
+
+```
+
+There are 348 missing values but all non missing values are in range
+
+Alphanumeric parameter id
+
+```{r}
+invalid_parameter <- parameter_stable_id[!is.na(parameter_stable_id)& !grepl ("^[[:alnum:]_]+$", parameter_stable_id)]
+
+length(invalid_parameter)
+sort(table(invalid_parameter),decreasing = TRUE)
+```
+
+Some values also have a blank space at the end
+
+###### Standardise Values
+
+```{r}
+removed_space_parameter <- trimws(parameter_stable_id)
+
+standardise_parameter_id <- gsub(
+  "[^[:alnum:]_]","", removed_space_parameter
+)
+
+
+invalid_parameter <- removed_space_parameter[!is.na(removed_space_parameter)& !grepl ("^[[:alnum:]_]+$", removed_space_parameter)]
+
+length(invalid_parameter)
+sort(table(standardise_parameter_id),decreasing = TRUE)
+
+
+```
+
+Standaridised to remove white space and invalid punctuation
+
+##### Parameter Name
+
+Load
+
+```{r}
+parameter_name <- character()
+
+for(file in files){
+  df<- read.csv(file)
+  selected <- df[[1]] == "parameter_name"
+  
+  parameter_name <- c(parameter_name, as.character(df[[2]][selected]))
+}
+
+sort(table(parameter_name), decreasing = TRUE)
+length(parameter_name)
+```
+
+Missing Values and Valid Range
+
+```{r}
+sum(is.na(parameter_name))
+range(nchar(parameter_name), na.rm = TRUE)
+sum(nchar(parameter_name)< 2 | nchar(parameter_name)>200, na.rm = TRUE)
+class(parameter_name)
+```
+
+Checking Structure
+
+```{r}
+structure_para_name <- parameter_name[!is.na(parameter_name)& grepl("[^[:alnum:] [:punct:]]", parameter_name)]
+
+length(structure_para_name)
+```
+
+No unusual characters
+
+##### P value
+
+```{r}
+p_value <- character()
+
+for(file in files){
+  df<- read.csv(file)
+  selected <- df[[1]] == "p_value"
+  
+  p_value <- c(p_value, as.character(df[[2]][selected]))
+}
+
+sort(table(p_value), decreasing = TRUE)
+length(p_value)
+```
+
+Float Value Check
+
+```{r}
+p_value_float <- as.numeric(p_value)
+class(p_value_float)
+```
+
+Any Values failed conversion
+
+```{r}
+sum(is.na(p_value_float)&!is.na(p_value))
+p_value[is.na(p_value_float)&!is.na(p_value)]
+```
+
+This value should be represented as NA rather than a number
+
+P value Range
+
+```{r}
+range(p_value_float, na.rm = TRUE)
+sum(p_value_float < 0 | p_value_float > 1, na.rm = TRUE)
+p_value_float[!is.na(p_value_float)& (p_value_float < 0 | p_value_float > 1)]
+
+```
+
+Two values below the range are confirmed
+
+##### Analysis Id
+
+```{r}
+analysis_id <- character()
+
+for(file in files){
+  df<- read.csv(file)
+  selected <- df[[1]] == "analysis_id"
+  
+  analysis_id <- c(analysis_id, as.character(df[[2]][selected]))
+}
+
+sort(table(analysis_id), decreasing = TRUE)
+length(analysis_id)
+```
+
+```{r}
+class(analysis_id)
+sum(is.na(analysis_id))
+range(nchar(analysis_id), na.rm = TRUE)
+```
+
+Range is between 12-26
+
+```{r}
+sum(nchar(analysis_id)!= 12)
+analysis_id[nchar(analysis_id)!= 12]
+unique(analysis_id[nchar(analysis_id)!= 12])
+```
+
+Only 1 field that has 16 characters - remember the min and max is 15 but remarks has 12 characters
+
+Unique IDs
+
+```{r}
+length(unique(analysis_id))
+length(analysis_id)
+sum(duplicated(analysis_id))
+analysis_id[duplicated(analysis_id)]
+```
+
+```{r}
+analysis_id[1]
+id <- "an1111875865"
+
+matching_files <- character()
+
+for(file in files){
+  df<- read.csv(file)
+  selected <- df[[1]] == "analysis_id"
+  
+  if (any(as.character(df[[2]][selected])== id)){
+    matching_files <- c(matching_files,file)
+  }
+}
+matching_files
+```
+
+Check if the files are duplicated
+
+```{r}
+df1 <- read.csv(matching_files[1])
+df2 <- read.csv(matching_files[2])
+
+identical(df1,df2)
+which(df1 !=df2, arr.ind=TRUE)
+df1[c(9, 14), ]
+df2[c(9, 14), ]
+```
+
+This one isn't identical- but need to run through files
+
+##### Gene Accession Id
+
+Load \####
+
+```{r}
+gene_accession_id <- character()
+
+for(file in files){
+  df<- read.csv(file, header= FALSE)
+  selected <- df[[1]] == "gene_accession_id"
+  
+    
+    gene_accession_id <- c(gene_accession_id, as.character(df[[2]][selected]))
+  }
+
+sort(table(gene_accession_id), decreasing = TRUE)
+length(gene_accession_id)
+```
+
+```{r}
+class(gene_accession_id)
+sum(is.na(gene_accession_id))
+range(nchar(gene_accession_id), na.rm = TRUE)
+```
+
+no missing ids and in range
+
+Unqiue IDs
+
+```{r}
+length(unique(gene_accession_id))
+length(gene_accession_id)
+```
+
+So only 2847 are unique
+
+```{r}
+invalid_gene_accession <- gene_accession_id[
+  !grepl("^[[:alnum:]:]+$", gene_accession_id)
+]
+length(invalid_gene_accession)
+```
+
+All are alphanumeric
+
+## 7. Cleaning
+
+### Tissues
+
+```{r}
+clean_tissue <- standardise_tissue
+
+clean_tissue[standardise_tissue == "nodata"] <- "No data"
+clean_tissue[standardise_tissue == "ambiguous"] <- "ambiguous"
+clean_tissue[standardise_tissue == "expression"] <- "expression"
+clean_tissue[standardise_tissue == "imageonly"] <- "imageOnly"
+clean_tissue[standardise_tissue == "noexpression"] <- "no expression"
+clean_tissue[standardise_tissue == "tissuenotavailable"] <- "tissue not available"
+
+```
+
+#### Clean Check - Tissue
+
+```{r}
+sort(table(clean_tissue),decreasing = TRUE)
+```
+
+```{r}
+length(tissue_values)
+length(clean_tissue)
+sum(is.na(clean_tissue))
+```
+
+### Mouse Life Stage
+
+```{r}
+clean_mouse_life <- standardise_mouse_life
+
+clean_mouse_life[standardise_mouse_life == "e125"] <- "E12.5"
+clean_mouse_life[standardise_mouse_life == "e155"] <- "E15.5"
+clean_mouse_life[standardise_mouse_life == "e185"] <- "E18.5"
+clean_mouse_life[standardise_mouse_life == "e95"] <- "E9.5"
+clean_mouse_life[standardise_mouse_life == "earlyadult"] <- "Early adult"
+clean_mouse_life[standardise_mouse_life == "lateadult"] <- "Late adult"
+clean_mouse_life[standardise_mouse_life == "middleagedadult"] <- "Middle aged adult"
+```
+
+Clean Check - Mouse Life Stage
+
+```{r}
+sort(table(clean_mouse_life), decreasing = TRUE)
+```
+
+```{r}
+length(mouse_life)
+length(mouse_life)
+sum(is.na(mouse_life))
+
+```
+
+### Parameter Stable ID
+
+```{r}
+clean_parameter_id <- standardise_parameter_id
+sum(!is.na(clean_parameter_id)& !grepl("^[[:alnum:]_]+$", clean_parameter_id))
+```
+
+#### Clean Check -Parameter Id
+
+```{r}
+length(parameter_stable_id)
+length(clean_parameter_id)
+
+length(unique(parameter_stable_id))
+length(unique(clean_parameter_id))
+```
+
+```{r}
+sum(!is.na(clean_parameter_id)& !grepl ("^[[:alnum:]_]+$",clean_parameter_id))
+```
+
+### Parameter Name
+
+```{r}
+clean_parameter_name <- trimws(parameter_name)
+sum(parameter_name !=clean_parameter_name, na.rm = TRUE)
+```
+
+### P Value
+
+```{r}
+clean_p_value <- trimws(p_value)
+clean_p_value[clean_p_value == "NA"] <- NA
+
+clean_p_value <- as.numeric(clean_p_value)
+```
+
+Change the "NA " to an actual NA value and removes unnecessary blank spaces
+
+##### Check - P value
+
+```{r}
+sum(is.na(p_value))
+sum(is.na(clean_p_value))
+```
+
+It has increased as NA has been correctly stored
+
+```{r}
+which(clean_p_value < 0 | clean_p_value > 1)
+p_value[c(237,29871)]
+
+##Set values to NA
+
+clean_p_value[
+  clean_p_value < 0 | clean_p_value > 1 
+]<- NA
+
+sum(is.na(clean_p_value))
+```
+
+#### Analysis ID
+
+Not unique
+
+96 duplication occurs, however upon investigation the files differ, so multiple analysis_id can be for one file - SOP doesn't clarify that multiple files can share an analysis ID
+
+26 character ID
+
+```{r}
+id <- "an999841684999999999999999"
+
+matching_files <- character()
+
+for (file in files){
+  df<- read.csv(file, header=FALSE)
+  selected <- df[[1]] == "analysis_id"
+  
+  if(any(as.character(df[[2]][selected])==id)){
+    matching_files <- c(matching_files,file)
+  }
+}
+matching_files
+
+```
+
+Checking if analysis_id is the file name
+
+```{r}
+matching_ids <- 0 
+different_ids <- 0
+
+for (file in files){
+  df<- read.csv(file, header = FALSE)
+  
+  selected <- df[[1]] == "analysis_id"
+  file_id <- tools::file_path_sans_ext(basename(file))
+  recorded_id<- as.character(df[[2]][selected])
+  
+  if(length(recorded_id) == 1 && file_id == recorded_id){
+    matching_ids <- matching_ids + 1
+  }else{
+    different_ids <- different_ids +1
+  }
+}
+matching_ids
+different_ids
+```
+
+```{r}
+clean_analysis_id <- analysis_id
+
+clean_analysis_id[
+  clean_analysis_id == "an999841684999999999999999"
+]<- "an9998416849"
+```
+
+```{r}
+sum(nchar(clean_analysis_id)!=12,na.rm= TRUE)
+```
+
+```{r}
+og_files <- files
+
+og_analysis_id <- clean_analysis_id
+og_allele_symbol <- clean_allele_symbol
+og_strain_name<- clean_strain_name
+og_gene_symbol <- clean_gene_symbol
+og_mouse_life <-clean_mouse_life
+og_para_id <- clean_parameter_id
+og_para_name <- clean_parameter_name
+og_pvalue <- clean_p_value
+og_tissue <- clean_tissue
+og_accession <- clean_gene_accession
+```
+
+### GeneAcession Id
+
+```{r}
+clean_gene_accession <- gene_accession_id
+length(files)
+length(gene_accession_id)
+```
+
+```{r}
+files <- files[keep_rows]
+
+clean_analysis_id <- og_analysis_id[keep_rows]
+clean_allele_symbol <- og_allele_symbol[keep_rows]
+clean_strain_name <- og_strain_name[keep_rows]
+clean_gene_symbol <- og_gene_symbol[keep_rows]
+clean_mouse_life <- og_mouse_life[keep_rows]
+clean_parameter_id <- og_para_id[keep_rows]
+clean_parameter_name <- og_para_name[keep_rows]
+clean_p_value <- og_pvalue[keep_rows]
+clean_tissue <- og_tissue[keep_rows]
+clean_gene_accession <- og_accession[keep_rows]
+
+```
+
+### Gene Symbol
+
+We had two issues one was an empty value that needs to be recorded as NA and one was above 14 characters (
+
+```         
+"1-700029H14Rik"
+```
+
+) can be written without a hyphen
+
+```{r}
+clean_gene_symbol <- standardise_gene_symbol
+clean_gene_symbol[clean_gene_symbol== ""]<- NA
+
+clean_gene_symbol[clean_gene_symbol== "1-700029H14Rik" ]<- "1700029H14Rik"
+```
+
+#### Check - Clean Gene Symbol
+
+```{r}
+sum(is.na(clean_gene_symbol))
+sum(is.na(gene_symbol))
+sum(!is.na(clean_gene_symbol)& !grepl("^[[:alnum:]-]{1,13}$", clean_gene_symbol))
+
+```
+
+### Allele Symbol
+
+```{r}
+head(unique(removed_space_allele),20)
+sort(table(removed_space_allele), decreasing = TRUE)[1:30]
+```
+
+```{r}
+clean_allele_symbol <- trimws(allele_symbol)
+
+
+
+mismatch_rows <- which(valid_pairs & !startsWith(removed_space_allele, clean_gene_symbol))
+```
+
+```{r}
+clean_allele_symbol<- removed_space_allele
+
+clean_allele_symbol[mismatch_rows] <- paste0(
+  clean_gene_symbol[mismatch_rows],
+  sub(
+    "^[^<]*",
+    "",
+    removed_space_allele[mismatch_rows]
+  )
+)
+```
+
+Check
+
+```{r}
+unique(clean_gene_symbol[allele_part == "<tm1bNarl>"])
+```
+
+```{r}
+head(data.frame(
+  gene_symbol = clean_gene_symbol[mismatch_rows],
+  original = removed_space_allele[mismatch_rows],
+  cleaned = clean_allele_symbol[mismatch_rows]
+),10)
+```
+
+```{r}
+allele_part <- sub("^[^<]*", "", clean_allele_symbol)
+
+sort(table(allele_part[
+  !is.na(allele_part)& !grepl("^<[^<>]+\\([^()]+\\)[^<>]+>$", allele_part)
+]),decreasing = TRUE)[1:20]
+
+unique(clean_allele_symbol[allele_part == "<tm1bNarl>" ])
+```
+
+```{r}
+unique(clean_allele_symbol[
+  allele_part == "<tm1.1()KOMP)Vlcg>"
+])
+```
+
+```{r}
+clean_allele_symbol<- gsub(
+  "<tm1\\.1\\(\\)KOMP\\)Vlcg>",
+  "<tm1.1(KOMP)Vlcg>",
+  clean_allele_symbol
+)
+```
+
+```{r}
+allele_part <- sub("^[^<]*", "", clean_allele_symbol)
+
+sum(allele_part == "<tm1.1()KOMP)Vlcg>", na.rm = TRUE)
+```
+
+```{r}
+clean_allele_symbol<- gsub(
+  "<tm1b\\(KOMP\\(\\)Wtsi>",
+  "<tm1b(KOMP)Wtsi>",
+  clean_allele_symbol
+)
+```
+
+```{r}
+allele_part <- sub("^[^<]*", "", clean_allele_symbol)
+
+sum(allele_part == "<tm1b(KOMP()Wtsi>", na.rm = TRUE)
+```
+
+```{r}
+unique(clean_allele_symbol[
+  allele_part == "<tm1b()KOMP)Wtsi>"
+])
+```
+
+```{r}
+clean_allele_symbol<- gsub(
+  "<tm1b\\(\\)KOMP\\)Wtsi>",
+  "<tm1b(KOMP)Wtsi>",
+  clean_allele_symbol
+)
+```
+
+```{r}
+allele_part <- sub("^[^<]*", "", clean_allele_symbol)
+
+sum(allele_part == "<tm1b()KOMP)Wtsi>", na.rm = TRUE)
+```
+
+```{r}
+unique(clean_allele_symbol[
+  allele_part == "<tm1.1(KOMP()Vlcg>"
+])
+```
+
+```{r}
+clean_allele_symbol<- gsub(
+  "<tm1\\.1\\(KOMP\\(\\)Vlcg>",
+  "<tm1.1(KOMP)Vlcg>",
+  clean_allele_symbol
+)
+```
+
+```{r}
+allele_part <- sub("^[^<]*", "", clean_allele_symbol)
+
+sum(allele_part == "<tm1.1(KOMP())Vlcg>", na.rm = TRUE)
+```
+
+```{r}
+unique(clean_allele_symbol[
+  allele_part == "<tm1b()EUCOMM)Hmgu>"
+])
+```
+
+```{r}
+clean_allele_symbol<- gsub(
+  "<tm1b\\(\\)EUCOMM\\)Hmgu>",
+  "<tm1b(EUCOMM)Hmgu>",
+  clean_allele_symbol
+)
+```
+
+```{r}
+allele_part <- sub("^[^<]*", "", clean_allele_symbol)
+
+sum(allele_part == "<tm1b()EUCOMM)Hmgu>", na.rm = TRUE)
+```
+
+```{r}
+unique(clean_allele_symbol[
+  allele_part == "<tm1b(EUCOMM()Hmgu>"
+])
+```
+
+```{r}
+clean_allele_symbol<- gsub(
+  "<tm1b\\(EUCOMM\\(\\)Hmgu>",
+  "<tm1b(EUCOMM)Hmgu>",
+  clean_allele_symbol
+)
+
+allele_part <- sub("^[^<]*", "", clean_allele_symbol)
+
+sum(allele_part == "<tm1b(EUCOMM()Hmgu>", na.rm = TRUE)
+```
+
+```{r}
+allele_part <- sub("^[^<]*", "", clean_allele_symbol)
+
+sort(table(allele_part[
+  !is.na(allele_part)&!grepl("^<[^<>]+\\([^()]+\\)[^<>]+>$",allele_part)
+]),decreasing = TRUE)[1:20]
+
+```
+
+```{r}
+unique(clean_allele_symbol[
+  allele_part == "<tm1.1(KOMP()Vlcg>"
+])
+```
+
+```{r}
+clean_allele_symbol<- gsub(
+  "<tm1\\.1\\(KOMP\\(\\)Vlcg>",
+  "<tm1.1(KOMP)Vlcg>",
+  clean_allele_symbol
+)
+
+allele_part <- sub("^[^<]*", "", clean_allele_symbol)
+
+sum(allele_part == "<tm1.1(KOMP()Vlcg>", na.rm = TRUE)
+
+```
+
+```{r}
+unique(clean_allele_symbol[
+  allele_part == "<tm1b(EUCOMM()Wtsi>"
+])
+```
+
+```{r}
+clean_allele_symbol<- gsub(
+  "<tm1b\\(EUCOMM\\(\\)Wtsi>",
+  "<tm1b(EUCOMM)Wtsi>",
+  clean_allele_symbol
+)
+
+allele_part <- sub("^[^<]*", "", clean_allele_symbol)
+
+sum(allele_part == "<tm1b(EUCOMM()Wtsi>", na.rm = TRUE)
+```
+
+```{r}
+unique(clean_allele_symbol[
+  allele_part == "<tm1.1(KOMP()Vlc!g>"
+])
+```
+
+```{r}
+clean_allele_symbol<- gsub(
+  "<tm1\\.1\\(KOMP\\(\\)Vlc!g>",
+  "<tm1.1(KOMP)Vlcg>",
+  clean_allele_symbol
+)
+
+allele_part <- sub("^[^<]*", "", clean_allele_symbol)
+
+sum(allele_part == "<tm1.1(KOMP)()Vlc!g>", na.rm = TRUE)
+```
+
+```{r}
+clean_allele_symbol <- gsub(
+  "(EUCOMM()",
+  "(EUCOMM",
+  clean_allele_symbol,
+  fixed = TRUE
+)
+```
+
+```{r}
+clean_allele_symbol <- gsub(
+  "EUCOMMWtsi",
+  "EUCOMM)Wsti",
+  clean_allele_symbol,
+  fixed = TRUE
+)
+```
+
+```{r}
+clean_allele_symbol <- gsub(
+  "eucomm",
+  "EUCOMM",
+  clean_allele_symbol,
+  fixed = TRUE
+)
+```
+
+```{r}
+clean_allele_symbol <- gsub(
+  "komp",
+  "KOMP",
+  clean_allele_symbol,
+  fixed = TRUE
+)
+```
+
+```{r}
+clean_allele_symbol <- gsub(
+  "()EUCOMM)",
+  "(EUCOMM)",
+  clean_allele_symbol,
+  fixed = TRUE
+)
+```
+
+```{r}
+clean_allele_symbol <- gsub(
+  "#EUCOMM()",
+  "(EUCOMM)",
+  clean_allele_symbol,
+  fixed = TRUE
+)
+```
+
+```{r}
+clean_allele_symbol <- gsub(
+  "()wtsi>",
+  ")Wtsi>",
+  clean_allele_symbol,
+  fixed = TRUE
+)
+```
+
+```{r}
+clean_allele_symbol <- gsub(
+  "<tm1b()EUCOMM@)Hmg-u>",
+  "<tm1b(EUCOMM)Hmgu>",
+  clean_allele_symbol,
+  fixed = TRUE
+)
+```
+
+```{r}
+valid_format <- grepl(
+  "^[[:alnum:]-]+<tm[0-9]+[a-z]?\\.?[0-9]*[a-z]?\\([[:alnum:]]+\\)[[:alnum:]]+>$",
+  clean_allele_symbol
+)
+```
+
+```{r}
+table(valid_format, useNA= "ifany")
+```
+
+```{r}
+allele_part <- sub("^[^<]*", "", clean_allele_symbol)
+
+sort(table(allele_part),decreasing= TRUE)[1:30]
+```
+
+```{r}
+sum(grepl("<TM", clean_allele_symbol), na.rm = TRUE)
+clean_allele_symbol <- gsub(
+  "<TM",
+  "<tm",
+  clean_allele_symbol,
+  fixed = TRUE
+)
+```
+
+```{r}
+clean_allele_symbol <- gsub(
+  "[^[:alnum:]<>().-]",
+  "",
+  clean_allele_symbol
+)
+```
+
+```{r}
+needs_brackets<- clean_allele_symbol[
+  grepl("KOMP|EUCOMM", clean_allele_symbol)& !grepl("\\((KOMP|EUCOMM)\\)", clean_allele_symbol)
+]
+length(unique(needs_brackets))
+```
+
+```{r}
+sort(table(needs_brackets),decreasing = TRUE)
+```
+
+```{r}
+clean_allele_symbol <- gsub(
+  "([.(])[-.]*(KOMP|EUCOMM)[-.]*([)])",
+  "\\1\\2\\3",
+  clean_allele_symbol
+)
+
+```
+
+Main Allele part
+
+```{r}
+allele_part <- sub("^[^<]*", "", clean_allele_symbol)
+```
+
+```{r}
+clean_allele_symbol <- gsub(
+  "K\\(OMP",
+  "KOMP",
+  clean_allele_symbol
+)
+```
+
+```{r}
+bracket_contents <- unlist(
+  regmatches(clean_allele_symbol, gregexpr(
+    "\\([^()]*\\)", clean_allele_symbol
+  ))
+)
+bracket_contents<-gsub("[()]", "", bracket_contents)
+sort(table(bracket_contents), decreasing = TRUE)
+```
+
+```{r}
+unique(clean_allele_symbol[grepl ("NCOM|IST12471H5", clean_allele_symbol)])
+```
+
+###### Destination Allele - DIFFERENT APPROACH
+
+```{r}
+allele_type <- sub(
+  "^.*<",
+  "", clean_allele_symbol
+)
+allele_type <- sub(
+  "\\(.*",
+  "", allele_type
+)
+sort(table(allele_type), decreasing= TRUE)
+
+
+```
+
+```{r}
+clean_allele_type <- allele_type
+
+clean_allele_type <- gsub(
+  "^[.()-]+|[.()-]+$", "", clean_allele_type
+)
+
+clean_allele_symbol <- gsub(
+  "<[.()-]+",
+  "<",
+  clean_allele_symbol
+)
+
+clean_allele_symbol <- gsub(
+  "[.()-]+\\(",
+  "(",
+  clean_allele_symbol
+)
+
+sort(table(clean_allele_type), decreasing= TRUE)
+```
+
+16 distinct alleles, tm1bNarl stored separately
+
+```{r}
+allele_code <- rep(NA_character_, length(clean_allele_symbol))
+
+narl_rows <- grepl(
+  "tm1bNarl>?$",
+  clean_allele_symbol, ignore.case = TRUE
+)
+
+allele_code[narl_rows]<-"Narl"
+clean_allele_symbol[narl_rows]<-sub("Narl>?$", "", clean_allele_symbol[narl_rows],ignore.case=TRUE)
+
+clean_allele_symbol <- sub(
+  "<TM",
+  "<tm", clean_allele_symbol
+)
+```
+
+```{r}
+clean_allele_symbol <- gsub(
+  "<(?:t[).-]?m|tm)[.-]?1[).-]?b\\(",
+  "<tm1b(",
+  clean_allele_symbol
+)
+```
+
+```{r}
+clean_allele_symbol <- gsub(
+  "<tm1B\\(",
+  "<tm1b(",
+  clean_allele_symbol
+)
+```
+
+```{r}
+clean_allele_symbol <- gsub(
+  "<(?:t[).-]?m|tm)[).-]?1[).-]?[.-]?1\\(",
+  "<tm1.1(", clean_allele_symbol
+)
+allele_type <- sub(
+  "^.*<",
+  "", clean_allele_symbol
+)
+allele_type <- sub(
+  "\\(.*",
+  "", allele_type
+)
+
+sort(table(allele_type), decreasing = TRUE)
+```
+
+```{r}
+clean_allele_symbol <- gsub(
+  "<(?:t[).-]?m|tm)[).-]?1[).-]?[.-]?a\\(",
+  "<tm1a(", clean_allele_symbol
+)
+allele_type <- sub(
+  "^.*<",
+  "", clean_allele_symbol
+)
+allele_type <- sub(
+  "\\(.*",
+  "", allele_type
+)
+
+sort(table(allele_type), decreasing = TRUE)
+```
+
+```{r}
+clean_allele_symbol <- gsub(
+  "<(?:t[).-]?m|tm)[).-]?2[).-]?[.-]?b\\(",
+  "<tm2b(", clean_allele_symbol
+)
+allele_type <- sub(
+  "^.*<",
+  "", clean_allele_symbol
+)
+allele_type <- sub(
+  "\\(.*",
+  "", allele_type
+)
+
+sort(table(allele_type), decreasing = TRUE)
+```
+
+```{r}
+clean_allele_symbol <- gsub(
+  "<tm1\\.)1\\(",
+  "<tm1.1(", clean_allele_symbol
+)
+allele_type <- sub(
+  "^.*<",
+  "", clean_allele_symbol
+)
+allele_type <- sub(
+  "\\(.*",
+  "", allele_type
+)
+
+sort(table(allele_type), decreasing = TRUE)
+```
+
+```{r}
+clean_allele_symbol <- gsub(
+  "<t\\)m1e\\.1\\(",
+  "<tm1e.1(", clean_allele_symbol
+)
+allele_type <- sub(
+  "^.*<",
+  "", clean_allele_symbol
+)
+allele_type <- sub(
+  "\\(.*",
+  "", allele_type
+)
+
+sort(table(allele_type), decreasing = TRUE)
+```
+
+```{r}
+clean_allele_symbol <- gsub(
+  "<tm\\)1b\\(",
+  "<tm1b(", clean_allele_symbol
+)
+allele_type <- sub(
+  "^.*<",
+  "", clean_allele_symbol
+)
+allele_type <- sub(
+  "\\(.*",
+  "", allele_type
+)
+
+sort(table(allele_type), decreasing = TRUE)
+```
+
+```{r}
+clean_allele_symbol <- gsub(
+  "<tm2\\(b\\(EUCOMM\\)",
+  "<tm2(EUCOMM)", clean_allele_symbol
+)
+allele_type <- sub(
+  "^.*<",
+  "", clean_allele_symbol
+)
+allele_type <- sub(
+  "\\(.*",
+  "", allele_type
+)
+
+sort(table(allele_type), decreasing = TRUE)
+
+```
+
+```{r}
+clean_allele_symbol<- gsub(
+  "<t\\(m",
+  "<tm", clean_allele_symbol
+)
+allele_type <- sub(
+  "^.*<",
+  "", clean_allele_symbol
+)
+allele_type <- sub(
+  "\\(.*",
+  "", allele_type
+)
+
+sort(table(allele_type), decreasing = TRUE)
+```
+
+```{r}
+clean_allele_symbol<- gsub(
+  "<tm1A\\(",
+  "<tm1a(", clean_allele_symbol
+)
+allele_type <- sub(
+  "^.*<",
+  "", clean_allele_symbol
+)
+allele_type <- sub(
+  "\\(.*",
+  "", allele_type
+)
+
+sort(table(allele_type), decreasing = TRUE)
+```
+
+```{r}
+clean_allele_symbol<- gsub(
+  "<tm2B\\(",
+  "<tm2b(", clean_allele_symbol
+)
+allele_type <- sub(
+  "^.*<",
+  "", clean_allele_symbol
+)
+allele_type <- sub(
+  "\\(.*",
+  "", allele_type
+)
+
+sort(table(allele_type), decreasing = TRUE)
+```
+
+```{r}
+clean_allele_symbol<- gsub(
+  "<tm1E\\.1\\(",
+  "<tm1e.1(", clean_allele_symbol
+)
+allele_type <- sub(
+  "^.*<",
+  "", clean_allele_symbol
+)
+allele_type <- sub(
+  "\\(.*",
+  "", allele_type
+)
+
+sort(table(allele_type), decreasing = TRUE)
+```
+
+```{r}
+
+clean_allele_symbol<- gsub(
+  "<tm-1B\\(",
+  "<tm1b", clean_allele_symbol
+)
+
+clean_allele_symbol<- gsub(
+  "<tm2aEUCOMM\\)",
+  "<tm2a(EUCOMM)", clean_allele_symbol
+)
+
+clean_allele_symbol<- gsub(
+  "<tm1bKOMP\\)",
+  "<tm1b(KOMP)", clean_allele_symbol
+)
+allele_type <- sub(
+  "^.*<",
+  "", clean_allele_symbol
+)
+allele_type <- sub(
+  "\\(.*",
+  "", allele_type
+)
+
+sort(table(allele_type), decreasing = TRUE)
+```
+
+```{r}
+clean_allele_symbol<- gsub(
+  "<tm\\(1",
+  "<tm1", clean_allele_symbol
+)
+clean_allele_symbol<- gsub(
+  "<tm\\(2",
+  "<tm2", clean_allele_symbol
+)
+allele_type <- sub(
+  "^.*<",
+  "", clean_allele_symbol
+)
+allele_type <- sub(
+  "\\(.*",
+  "", allele_type
+)
+
+sort(table(allele_type), decreasing = TRUE)
+
+```
+
+```{r}
+clean_allele_symbol<- gsub(
+  "<tm1\\(1\\(",
+  "<tm1.1", clean_allele_symbol
+)
+
+clean_allele_symbol<- gsub(
+  "<tm1\\(b\\(",
+  "<tm1b", clean_allele_symbol
+)
+
+clean_allele_symbol<- gsub(
+  "<tm1\\(a\\(",
+  "<tm1a", clean_allele_symbol
+)
+
+allele_type <- sub(
+  "^.*<",
+  "", clean_allele_symbol
+)
+allele_type <- sub(
+  "\\(.*",
+  "", allele_type
+)
+
+sort(table(allele_type), decreasing = TRUE)
+```
+
+```{r}
+error_rows <- grepl(
+  "^(NxnEUCOMM|Elf3KOMP|MtorEUCOMM|Ap4e1KOMP|Nadsyn1KOMP|Plscr2KOMP|Thsd7aKOMP|Fbxl16KOMP|Dusp3KOMP|Cst3EUCOMM|Rnf10KOMP|Pkd1EUCOMM)\\(\\)", clean_allele_symbol
+  
+)
+
+data.frame(
+  original = allele_symbol[error_rows],
+  cleaned= clean_allele_symbol[error_rows]
+)
+```
+
+```{r}
+clean_allele_symbol<- gsub(
+  "(<tm1\\.1)(KOMP)\\)",
+  "\\1(\\2)", clean_allele_symbol
+)
+
+allele_type <- sub(
+  "^.*<",
+  "", clean_allele_symbol
+)
+allele_type <- sub(
+  "\\(.*",
+  "", allele_type
+)
+
+sort(table(allele_type), decreasing = TRUE)
+
+```
+
+Bring back tm1bNarl
+
+```{r}
+narl_rows <- !is.na(allele_code)
+
+clean_allele_symbol[narl_rows]<- sub(
+  "(tm1b)>?$",
+  "\\1Narl>"
+,
+clean_allele_symbol[narl_rows],
+ignore.case=TRUE)
+```
+
+Labortory Codes
+
+```{r}
+lab_rows <- grepl("\\(", clean_allele_symbol)&
+  is.na(allele_code)
+
+
+lab <- sub(
+  "^[^(]*\\(",
+  "",
+  clean_allele_symbol[lab_rows]
+)
+
+lab <- sub(
+  "\\).*",
+  "",
+  lab
+)
+sort(table(lab),decreasing=TRUE)
+```
+
+```{r}
+clean_allele_symbol <- gsub(
+  "\\((K-OMP|KO-MP|KO\\.MP|KOM\\.P|K\\.OMP|KOM-P|komp)\\)",
+  "(KOMP)",
+  clean_allele_symbol,
+  ignore.case=TRUE
+)
+
+lab_rows <- grepl("\\(", clean_allele_symbol)&
+  is.na(allele_code)
+
+lab <- sub(
+  "^[^(]*\\(",
+  "",
+  clean_allele_symbol[lab_rows]
+)
+
+lab <- sub(
+  "\\).*",
+  "",
+  lab
+)
+sort(table(lab),decreasing=TRUE)
+```
+
+```{r}
+clean_allele_symbol <- gsub(
+  "\\(KOM\\(P\\)",
+  "(KOMP)",
+  clean_allele_symbol
+)
+
+clean_allele_symbol <- gsub(
+  "\\(KO\\(MP\\)",
+  "(KOMP)",
+  clean_allele_symbol
+)
+clean_allele_symbol <- gsub(
+  "\\(-KO\\(MP\\)",
+  "(KOMP)",
+  clean_allele_symbol
+)
+
+
+lab_rows <- grepl("\\(", clean_allele_symbol)&
+  is.na(allele_code)
+
+lab <- sub(
+  "^[^(]*\\(",
+  "",
+  clean_allele_symbol[lab_rows]
+)
+
+lab <- sub(
+  "\\).*",
+  "",
+  lab
+)
+sort(table(lab),decreasing=TRUE)
+```
+
+```{r}
+eucomm_symbols <- clean_allele_symbol[lab_rows][
+  grepl("E",lab,ignore.case = TRUE)
+]
+sort(table(lab[grepl("E",lab,ignore.case = TRUE)]), decreasing=TRUE)
+```
+
+```{r}
+clean_allele_symbol <- gsub(
+  "\\((E-UCOMM|E\\.UCOMM|EUC-OMM|EU-COMM|EUCOM-M|EUC\\.OMM|EU\\.COMM|EUCO-MM|EUCO\\.MM|EUCOM\\.M|eucomm|eucom-m)\\)", "(EUCOMM)", clean_allele_symbol,ignore.case= TRUE
+)
+```
+
+Another test with dplyr
+
+```{r}
+library(dplyr)
+library(stringr)
+
+lab_rows <- grepl("\\(", clean_allele_symbol)& is.na(allele_code)
+
+lab<- str_extract(clean_allele_symbol[lab_rows],
+"(?<=\\()[^)]*")
+  clean_lab <- str_remove_all(lab, "[_.-]")
+  
+  sort(table(clean_lab),decreasing= TRUE)
+```
+
+```{r}
+clean_lab <- case_when (
+  str_detect(clean_lab,"EUCOMM|EUC.*OMM|EUCOM") ~ "EUCOMM", 
+  str_detect(clean_lab,"KOMP|KOM") ~ "KOMP",
+  str_detect(clean_lab, "NCOM") ~ "NCOM",
+  TRUE~ clean_lab
+)
+sort (table(clean_lab), decreasing= TRUE)
+```
+
+```{r}
+remaining <- lab_rows[ clean_lab %in% c( "EU", "EUC", "E", "E(UCOMM",
+                                         "EU(COMM", "EUCO(MM", "EUCO", "EUC(OM")]
+unique(clean_allele_symbol[remaining])
+```
+
+```{r}
+clean_lab <- str_replace_all(
+  clean_lab,
+  c("^E\\(UCOMM$" = "EUCOMM",
+    "^EU\\(COMM$" = "EUCOMM",
+    "^EUCO\\(MM$" = "EUCOMM",
+    "^EUC\\(OM$" = "EUCOMM")
+)
+sort(table(clean_lab), decreasing = TRUE)
+```
+
+```{r}
+
+clean_allele_symbol <- gsub("(EU|EUC|E|EUCO)\\)(COMM|OMM|UCOMM|MM)",
+"\\1\\2",clean_allele_symbol)
+```
+
+```{r}
+update_rows <- which (lab_rows)
+eucomm_rows <- update_rows[clean_lab=="EUCOMM"]
+                           komp_rows <- update_rows[clean_lab == "KOMP"]
+```
+
+```{r}
+clean_allele_symbol[eucomm_rows]<- sub("\\([^)]*", "(EUCOMM",
+                                       clean_allele_symbol[eucomm_rows]
+  
+)
+clean_allele_symbol[komp_rows]<- sub("\\([^)]*", "(KOMP",
+                                       clean_allele_symbol[komp_rows]
+                                       
+)
+```
+
+```{r}
+clean_allele_symbol <- gsub(
+  "K\\(O-MP",
+  "(KOMP)",
+  clean_allele_symbol
+)
+
+
+lab_rows <- grepl("\\(", clean_allele_symbol)&
+  is.na(allele_code)
+
+lab <- sub(
+  "^[^(]*\\(",
+  "",
+  clean_allele_symbol[lab_rows]
+)
+
+lab <- sub(
+  "\\).*",
+  "",
+  lab
+)
+sort(table(lab),decreasing=TRUE)
+```
+
+```{r}
+clean_allele_symbol <- gsub(
+  "\\(K\\)OMP\\)|\\(KO\\)MP\\)",
+  "(KOMP)",
+  clean_allele_symbol
+)
+
+clean_allele_symbol <- gsub(
+  "\\(\\KOMP\\)\\)",
+  "(KOMP)",
+  clean_allele_symbol
+)
+
+clean_allele_symbol <- gsub(
+  "Trpc6(<tm1.1(NCOM)",
+  "Trpc6<tm1.1(NCOM)",
+  clean_allele_symbol,
+  fixed= TRUE
+)
+
+clean_allele_symbol <- gsub(
+  "((KOMP)",
+  "(KOMP)",
+  clean_allele_symbol,
+  fixed=TRUE
+)
+
+
+lab_rows <- grepl("\\(", clean_allele_symbol)&
+  is.na(allele_code)
+
+lab <- sub(
+  "^[^(]*\\(",
+  "",
+  clean_allele_symbol[lab_rows]
+)
+
+lab <- sub(
+  "\\).*",
+  "",
+  lab
+)
+sort(table(lab),decreasing=TRUE)
+```
+
+```{r}
+
+repair_rows <- c(2415, 2710, 3204, 4033, 9897,10776)
+clean_allele_symbol[repair_rows]<- gsub(
+  ")(",
+  ")",
+  allele_symbol[repair_rows],
+  fixed=TRUE
+)
+```
+
+```{r}
+incomplete_rows <- which (
+  grepl("\\((KOMP|EUCOMM|NCOM|IST12471H5)$",
+        clean_allele_symbol)
+)
+length(incomplete_rows)
+```
+
+```{r}
+clean_allele_symbol[incomplete_rows]<- gsub(
+  ")(",
+  ")",
+  allele_symbol[incomplete_rows],
+  fixed=TRUE
+)
+```
+
+Brackets in front
+
+```{r}
+clean_allele_symbol[19982]<- gsub(
+  "<(",
+  "<",
+  allele_symbol[19982],
+  fixed=TRUE
+)
+
+clean_allele_symbol[19982]<- gsub(
+  "(KOMP)(",
+  "(KOMP)",
+  clean_allele_symbol[19982],
+  fixed=TRUE
+)
+
+clean_allele_symbol[24171]<- gsub(
+  "tm1.1)(KOMP)(Vlcg",
+  "tm1.1(KOMP)Vlcg",
+  allele_symbol[24171],
+  fixed=TRUE
+)
+```
+
+Strain
+
+```{r}
+
+strain_rows <- is.na(allele_code)&
+  grepl("\\)", clean_allele_symbol)
+
+strain <- sub(
+  "^.*\\)",
+  "",
+  clean_allele_symbol[strain_rows]
+)
+sort(table(strain), decreasing = TRUE)
+```
+
+Remove punctuation
+
+```{r}
+clean_strain <- sub(
+  "^[^)]*\\)",
+  "", clean_allele_symbol[strain_rows]
+)
+
+clean_strain <- gsub(
+  "[[:punct:]]",
+  "",
+  clean_strain
+)
+
+
+
+
+
+```
+
+```{r}
+clean_strain[tolower(clean_strain)== "wtsi"] <-"Wtsi"
+clean_strain[tolower(clean_strain)== "vlcg"] <-"Vlcg"
+clean_strain[tolower(clean_strain)== "hmgu"] <-"Hmgu"
+clean_strain[tolower(clean_strain)== "mbp"] <-"Mbp"
+clean_strain[tolower(clean_strain)== "mfgc"] <-"Mfgc"
+clean_strain[tolower(clean_strain)== "tigm"] <-"Tigm"
+
+```
+
+```{r}
+fragements <- c( "PWtsi", "tm11KOMPVlcg", "tm1bKOMPWtsi",
+                 "tm1bEUCOMMWtsi", "MHmgu", "MWtsi",
+                 "PVlcg", "tm1bEUCOMMHmgu", "Wsti",
+                 "plnrtm11KOMPVlcg", "tm1aKOMPWtsi",
+                 "tm2bEUCOMMHmgu")
+
+fram_post <- which(clean_strain %in% fragements)
+fram_rows <- which (strain_rows)[fram_post]
+data.frame (
+  row= fram_rows,
+  cleaned = clean_allele_symbol[fram_rows],
+  strain = clean_strain[fram_post]
+)
+```
+
+```{r}
+error_before_gene <- which(
+  grepl("\\)<", clean_allele_symbol)
+)
+
+length(error_before_gene)
+```
+
+```{r}
+clean_allele_symbol[error_before_gene]<- gsub(
+  ")<",
+  "<",
+  clean_allele_symbol[error_before_gene],
+  fixed=TRUE
+)
+```
+
+```{r}
+error_before_allele <- which(
+  grepl("<\\(", clean_allele_symbol)
+)
+
+length(error_before_allele)
+```
+
+```{r}
+check_rows <- c(633, 2207, 2638, 2797, 3561,
+                6101, 8386, 8601, 8610, 11592)
+
+data.frame (
+  row= check_rows,
+  cleaned = clean_allele_symbol[check_rows],
+  strain = clean_strain[check_rows]
+)
+
+```
+
+```{r}
+clean_allele_symbol[c(633, 2207, 2638, 2797, 3561,
+                      6101, 8386, 8601, 8610, 11592)] <- c(
+                        "Nsd3<tm1b(EUCOMM)Hmgu>",
+                        "Cdkn2aipnl<tm1b(KOMP)Wtsi>",
+                        "Calhm6<tm2b(EUCOMM)Wtsi>",
+                        "Ndrg4<tm1b(KOMP)Wtsi>",
+                        "Cyp4f16<tm1b(EUCOMM)Hmgu>",
+                        "Anapc15<tm1.1(KOMP)Vlcg>",
+                        "Rnf10<tm1b(KOMP)Wtsi>",
+                        "Sirt2<tm1a(EUCOMM)Wtsi>",
+                        "Get1<tm1.1(KOMP)Vlcg>",
+                        "Pip4k2c<tm1b(KOMP)Wtsi>"
+                      )
+```
+
+Any extra errors
+
+```{r}
+error_in_strain <- which(
+  grepl("\\)[^>]*\\)", clean_allele_symbol)& !grepl("Narl>", clean_allele_symbol)
+)
+length(error_in_strain)
+```
+
+```{r}
+strain_check <- data.frame (
+  original_r = which(strain_rows),
+  full_sym = clean_allele_symbol[strain_rows],
+  cleaned_strain = clean_strain
+)
+head(strain_check,20)
+```
+
+```{r}
+clean_allele_symbol[25325] <- "Aplnr<tm1.1(KOMP)Vlcg>"
+```
+
+```{r}
+repair_rows <- repairable$original_row
+
+prefix <- sub(
+  "^([^)]*\\)).*$",
+  "\\1",
+  clean_allele_symbol[repair_rows]
+)
+
+clean_allele_symbol[repair_rows] <- paste0(
+  prefix,
+  repairable$cleaned_strain,
+  ">"
+)
+clean_allele_symbol[repair_rows]
+```
+
+```{r}
+narl_format <- grepl(
+  "^[[:alnum:]-]+<tm[0-9]+[a-z]?Narl>$",
+  clean_allele_symbol,
+  ignore.case=TRUE
+)
+table(narl_format[!is.na(allele_code)])
+```
+
+```{r}
+valid_all <- grepl(
+  "^[[:alnum:]-]+<tm[0-9]+\\.?[0-9]*[a-z]?\\([[:alnum:]]+\\)[[:alnum:]]+>$",
+  clean_allele_symbol
+)
+valid_narl <- !is.na(allele_code)& narl_format
+valid_all <- valid_all | valid_narl
+table(valid_all, useNA= "ifany")
+```
+
+& nar
+
+```{r}
+clean_allele_symbol <- gsub(
+  "\\.<",
+  "<",
+  clean_allele_symbol
+)
+```
+
+```{r}
+valid_gt <- grepl(
+  "^[[:alnum:].-]+<Gt\\([[:alnum:]]+\\)[[:alnum:]]+>$",
+  clean_allele_symbol
+)
+
+valid_all <- valid_standard | valid_narl | valid_gt
+
+table(valid_all[!is.na(clean_allele_symbol)])
+```
+
+### Strain Name
+
+```{r}
+clean_strain_name <- strain_name
+length(clean_strain_name)
+range(nchar(clean_strain_name),na.rm=TRUE)
+```
+
+It okay that the range is 3-26
+
+FINAL CHECKS
+
+```{r}
+tissue_count <- integer(length(files))
+
+for (i in seq_along(files)) {
+  df <- read.csv(files[i], header = FALSE)
+  selected <- df[[1]] == "tissue"
+  tissue_count[i] <- sum(selected, na.rm = TRUE)
+}
+
+table(tissue_count)
+```
+
+missing gene symbol that we can take from our allele symbol - previous converted to na
+
+```{r}
+og_gene_symbol <- clean_gene_symbol
+
+missing_gene <- is.na (clean_gene_symbol)& !is.na(clean_allele_symbol)
+clean_gene_symbol[missing_gene]<- sub(
+  "<.*$"
+,
+"",
+clean_allele_symbol[missing_gene])
+```
+
+## 8. Creating a Cleaned Data Frame
+
+```{r}
+cleaned_data <- data.frame(
+gene_accession_id = clean_gene_accession,
+gene_symbol = clean_gene_symbol,
+allele_symbol = clean_allele_symbol,
+strain_name = clean_strain_name,
+parameter_id= clean_parameter_id,
+p_value= clean_p_value,
+parameter_name = clean_parameter_name,
+mouse_life_stage = clean_mouse_life,
+analysis_id = clean_analysis_id
+)
+```
+
+```{r}
+write.csv(
+  cleaned_data,
+  "cleaned_data.csv",
+  row.names=FALSE,
+  na= "NA"
+)
+```
+
+```{r}
+write.csv(
+  cleaned_data_complete,
+  "cleaned_data_complete.csv",
+  row.names = FALSE,
+  na = "NA"
+)
+```
