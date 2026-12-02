@@ -1,0 +1,2 @@
+gene_accession_id,gene_symbol,allele_symbol,strain_name,parameter_stable_id,p_value,parameter_name,mouse_life_stage,lacz_blood,lacz_brain,lacz_colon,lacz_eye,lacz_heart,lacz_kidney,lacz_liver,lacz_lung,lacz_skeletal_muscle,lacz_skin,lacz_vascular_system,analysis_id
+MGI:106374,Zmiz2,Zmiz2<tm1.1(KOMP)Vlcg>,C57BL/6NJ,IMPC_HIS_013_001,1,Spinal cord - MPATH diagnostic term,Early adult,No data,expression,No data,expression,expression,expression,expression,expression,no expression,expression,no expression,an1000370323
