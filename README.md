@@ -17,7 +17,7 @@ run_app.R
 
 Schema Folder:
 IMPC_schema_firstdraft.drawio
-impc_db_schema_diagram.png
+impc_db_schema_diagram.png consists the database schema 
 impc_db_schema_scripts.sql
 
 Scripts/ Querying Folder:
