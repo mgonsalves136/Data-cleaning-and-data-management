@@ -1,0 +1,2 @@
+# Needed only to rebuild auxiliary CSVs from the team's dump.
+# Python 3.10+; standard library only. No pip packages are required.
