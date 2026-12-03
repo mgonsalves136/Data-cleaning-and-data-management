@@ -26,6 +26,9 @@ disease.csv.csv
 parameters_and_parameter_groups.csv.csv
 procedures.csv.csv
 querying_genotypes_script.sql
+
+Figures Folder:
+Includes data/plots/graphs from interactive RShiny app
 sig_phenotypes.csv.csv
 
 Database Folder:
