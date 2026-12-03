@@ -1,0 +1,577 @@
+"mouse_gene_symbol","parameter_name","group_name","pvalue"
+Clec3b,Red blood cell count,blood,0.149213
+Clec3b,Retina (combined),eye_vision,1.0
+Clec3b,ST,cardiovascular,0.0
+Clec3b,"6kHz-evoked ABR Threshold",hearing,0.0151509
+Folh1,Bone Mineral Density (excluding skull),,0.425027
+Folh1,Pupil Position,eye_vision,1.0
+Folh1,PR,cardiovascular,0.796271
+Folh1,Bulging eye,eye_vision,1.0
+Folh1,Coat - hair distribution - head,cardiovascular,1.0
+Folh1,Coat - hair distribution - abdomen,cardiovascular,1.0
+Folh1,HRV,cardiovascular,0.717318
+Folh1,Trunk curl,brain,1.0
+Folh1,Pupil Dilation,eye_vision,1.0
+Folh1,Activity (body position),,0.138411
+Folh1,Coat - color - abdomen,,0.451198
+Folh1,Eye Hemorrhage or Blood Presence,blood,1.0
+Folh1,Eye Hemorrhage or Blood Presence,cardiovascular,1.0
+Folh1,Eye Hemorrhage or Blood Presence,eye_vision,1.0
+Folh1,Fecal boli,,0.181425
+Folh1,Retina (combined),eye_vision,0.0319472
+Folh1,Side changes,brain,0.00372681
+Folh1,Creatinine,blood,0.325945
+Folh1,Light sleep bout lengths standard deviation,cardiovascular,0.57722
+Folh1,Total bilirubin,blood,0.608058
+Folh1,Forelimb and hindlimb grip strength measurement mean,cardiovascular,0.29921
+Folh1,Forelimb and hindlimb grip strength measurement mean,grip strength,0.29921
+Folh1,Coat - color - back,,1.0
+Folh1,Periphery average speed,,0.00022525
+Folh1,Albumin,blood,0.44046
+Folh1,Learning slope,,0.30856
+Folh1,Pupil Shape,eye_vision,1.0
+Folh1,PQ,cardiovascular,0.423805
+Folh1,Vibrissae - appearance,,1.0
+Folh1,Fusion between cornea and lens,eye_vision,1.0
+Folh1,Eyelid closure,eye_vision,1.0
+Folh1,"18kHz-evoked ABR Threshold",hearing,0.0283333
+Folh1,Head size,,1.0
+Folh1,Vibrissae - presence,cardiovascular,1.0
+Folh1,Response amplitude - S,brain,0.476142
+Folh1,Trachea,,1.0
+Folh1,Sleep light phase percent,,0.0967959
+Folh1,Tremor,brain,1.0
+Folh1,Potassium,blood,0.803729
+Folh1,RR,cardiovascular,0.769224
+Folh1,Urea (Blood Urea Nitrogen - BUN),blood,0.201397
+Folh1,Chloride,blood,0.655086
+Folh1,Coat - hair texture / appearance - abdomen,,1.0
+Folh1,Glucose,blood,0.235119
+Folh1,Cornea,eye_vision,1.0
+Folh1,Total protein,cardiovascular,0.557219
+Folh1,Hindlimb digit - number,,1.0
+Folh1,% Pre-pulse inhibition - PPI3,cardiovascular,0.331278
+Folh1,% Pre-pulse inhibition - PPI3,hearing,0.331278
+Folh1,Coat - color pattern - back,,1.0
+Folh1,Narrow eye opening,cardiovascular,1.0
+Folh1,Narrow eye opening,eye_vision,1.0
+Folh1,Gross Findings Male,,1.0
+Folh1,Head morphology,,1.0
+Folh1,Time mobile dark side,brain,0.0000642598
+Folh1,Retinal Blood Vessels Structure,blood,1.0
+Folh1,Retinal Blood Vessels Structure,cardiovascular,1.0
+Folh1,Retinal Blood Vessels Structure,eye_vision,1.0
+Folh1,Hindlimb digit - shape,,1.0
+Folh1,Lower teeth appearance,,1.0
+Folh1,Coat - color - head,,1.0
+Folh1,Corneal deposits,eye_vision,1.0
+Folh1,Heart weight,weight,0.856267
+Folh1,Heart weight,cardiovascular,0.856267
+Folh1,Vocalization,brain,0.619469
+Folh1,Fasted blood glucose concentration,blood,0.503163
+Folh1,Fasted blood glucose concentration,cardiovascular,0.503163
+Folh1,Latency to first transition into dark,cardiovascular,0.362839
+Folh1,Lean mass,weight,0.1379
+Folh1,Spinal cord,brain,1.0
+Folh1,Sleep bout lengths standard deviation,cardiovascular,0.449763
+Folh1,Lean/Body weight,weight,0.315013
+Folh1,Center average speed,,0.433967
+Folh1,Locomotor activity,brain,0.314939
+Folh1,Platelet count,blood,0.997715
+Folh1,Coat - hair texture / appearance - back,,1.0
+Folh1,Corneal opacity,eye_vision,1.0
+Folh1,Red blood cell count,blood,0.0450799
+Folh1,Dark sleep bout lengths mean,,0.0825451
+Folh1,ST,cardiovascular,0.238826
+Folh1,Forelimb grip strength normalised against body weight,weight,0.125583
+Folh1,Forelimb grip strength normalised against body weight,cardiovascular,0.125583
+Folh1,Forelimb grip strength normalised against body weight,grip strength,0.125583
+Folh1,HR,,0.740641
+Folh1,Iron,blood,0.334545
+Folh1,Gait,brain,1.0
+Folh1,Forelimb nail - number,,1.0
+Folh1,Alanine aminotransferase,blood,0.13775
+Folh1,Aggression,brain,1.0
+Folh1,Coat - color pattern - head,,1.0
+Folh1,Large intestine,cardiovascular,1.0
+Folh1,Distance travelled - total,cardiovascular,0.000435897
+Folh1,Corneal vascularization,cardiovascular,1.0
+Folh1,Corneal vascularization,eye_vision,1.0
+Folh1,Retinal Blood Vessels Pattern,blood,1.0
+Folh1,Retinal Blood Vessels Pattern,eye_vision,1.0
+Folh1,Iris/Pupil,eye_vision,1.0
+Folh1,Free fatty acids,weight,0.0431592
+Folh1,Retinal Blood Vessels,blood,1.0
+Folh1,Retinal Blood Vessels,eye_vision,1.0
+Folh1,BMC/Body weight,weight,0.101366
+Folh1,Bone Mineral Content (excluding skull),,0.0832229
+Folh1,Periphery distance travelled,cardiovascular,0.000942233
+Enho,Periphery average speed,,0.000548086
+Enho,Center permanence time,,0.0443582
+Enho,Bone Area,,0.340916
+Enho,Body length,,0.877377
+Enho,Periphery distance travelled,cardiovascular,0.000850266
+Enho,Basophil cell count,blood,0.00537097
+Enho,Neutrophil differential count,blood,0.00133099
+Enho,Digit integrity,,1.0
+Enho,Platelet count,blood,0.777267
+Enho,Homozygous animals viability,,1.0
+Enho,Coat - color pattern - back,,1.0
+Enho,Forelimb and hindlimb grip strength measurement mean,cardiovascular,0.533874
+Enho,Forelimb and hindlimb grip strength measurement mean,grip strength,0.533874
+Enho,Monocyte differential count,blood,0.0043919
+Enho,Initial response to glucose challenge,brain,0.578727
+Enho,Initial response to glucose challenge,blood,0.578727
+Enho,Iris Pigmentation,eye_vision,1.0
+Enho,Teeth presence,cardiovascular,1.0
+Enho,Total cholesterol,blood,0.729806
+Enho,Total cholesterol,cardiovascular,0.729806
+Enho,Alkaline phosphatase,blood,0.0150246
+Enho,Homozygous females viability,,1.0
+Enho,Corneal vascularization,cardiovascular,1.0
+Enho,Corneal vascularization,eye_vision,1.0
+Enho,Lymphocyte cell count,blood,0.519764
+Enho,Forelimb digit - size,,1.0
+Enho,Genitalia - morphology,,1.0
+Enho,Urea (Blood Urea Nitrogen - BUN),blood,0.00270411
+Enho,Lean mass,weight,0.0754022
+Enho,Percentage center time,,0.0312155
+Enho,Maxilla/Pre-maxilla,cardiovascular,1.0
+Enho,Lens Opacity,eye_vision,1.0
+Enho,Bone Mineral Density (excluding skull),,0.806821
+Enho,Vibrissae - appearance,,1.0
+Enho,Bulging eye,eye_vision,1.0
+Enho,Forelimb nail - number,,1.0
+Enho,Mean cell volume,,0.16452
+Enho,Fasted blood glucose concentration,blood,0.139698
+Enho,Fasted blood glucose concentration,cardiovascular,0.139698
+Enho,% Pre-pulse inhibition - PPI1,cardiovascular,0.0683396
+Enho,% Pre-pulse inhibition - PPI1,hearing,0.0683396
+Enho,Snout size,,1.0
+Enho,Center average speed,,0.896341
+Enho,QT,cardiovascular,0.0767417
+Enho,Pelvis,,1.0
+Enho,Forelimb digit - number,,1.0
+Enho,White blood cell count,blood,0.307743
+Enho,Cholesterol ratio,blood,0.438989
+Enho,Cholesterol ratio,cardiovascular,0.438989
+Enho,Persistence of hyaloid vascular system,cardiovascular,1.0
+Enho,Hindlimb nail - number,,1.0
+Enho,Eosinophil cell count,blood,0.0077708
+Enho,Upper teeth appearance,,1.0
+Enho,HR,,0.00116656
+Enho,Brachydactyly,,1.0
+Enho,Forelimb digit - shape,,1.0
+Enho,Whole arena average speed,brain,0.0000774197
+Enho,Bone Mineral Content (excluding skull),,0.601296
+Enho,% Pre-pulse inhibition - Global,cardiovascular,0.165747
+Enho,% Pre-pulse inhibition - Global,hearing,0.165747
+Enho,Trunk curl,brain,1.0
+Enho,Heart weight,weight,0.021454
+Enho,Heart weight,cardiovascular,0.021454
+Enho,"24kHz-evoked ABR Threshold",hearing,0.0534759
+Enho,Synechia,,1.0
+Enho,Calcium,blood,0.22073
+Enho,Fat mass,weight,0.035341
+Enho,Limb grasp,brain,0.61974
+Enho,Total protein,cardiovascular,0.169818
+Enho,Red blood cell distribution width,blood,0.98069
+Enho,Red blood cell distribution width,cardiovascular,0.98069
+Enho,Hematocrit,blood,0.542285
+Enho,Coat - color pattern - head,,1.0
+Enho,Gross Findings Female,,1.0
+Enho,Coat - color - head,,0.0
+Enho,Red blood cell count,blood,0.554924
+Enho,QRS,cardiovascular,0.780463
+Enho,Insulin,blood,0.962884
+Enho,Retina (combined),eye_vision,1.0
+Enho,Mean cell hemoglobin concentration,blood,0.0
+Enho,Activity (body position),,1.0
+zfp616,Pupil Light Response,brain,1.0
+zfp616,Pupil Light Response,eye_vision,1.0
+zfp616,Resting CD8+ T cells - % of CD45+,cardiovascular,1.0
+zfp616,KLRG1+ Treg cells - % of CD45+,,1.0
+zfp616,Resting CD4+ T helper cells - % of CD45+,cardiovascular,1.0
+zfp616,Hematocrit,blood,0.853368
+zfp616,Incisors morphology,,1.0
+zfp616,Effector CD4- NKT cells - % of CD4- NKT cells,,1.0
+zfp616,Macrophages - % of CD45+,,1.0
+zfp616,Resting CD8+ T cells - % of CD8+,cardiovascular,1.0
+zfp616,T cells - % of CD45+,,1.0
+zfp616,Effector CD4+ NKT cells - % of CD4+ NKT cells,,1.0
+zfp616,CD11b-low cDC - % of cDC,,1.0
+zfp616,Total DC - % of CD45+,,1.0
+zfp616,CD11b-low cDC - % of CD45+,,1.0
+zfp616,"24kHz-evoked ABR Threshold",hearing,0.035443
+zfp616,KLRG1+ NK cells - % of NK cells,,1.0
+zfp616,Polysyndactylism,,1.0
+zfp616,KLRG1+ NK cells - % of CD45+,,1.0
+zfp616,Effector Treg cells - % of CD45+,,1.0
+zfp616,Total CD4+ T cells - % of CD45+,,1.0
+zfp616,Fasted blood glucose concentration,blood,0.000134088
+zfp616,Fasted blood glucose concentration,cardiovascular,0.000134088
+zfp616,Effector CD4+ T helper cells - % of CD4+ T helper cells,,1.0
+zfp616,Conventional DC (cDC) - % of CD45+,,1.0
+zfp616,Limb coat/hair colour,,1.0
+zfp616,Total CD4- NKT cells - % of CD45+,,1.0
+zfp616,Average roundness of LC,,1.0
+zfp616,Ventral coat/hair colour,,1.0
+zfp616,Total Treg cells - % of CD45+,,1.0
+zfp616,Fusion of vertebrae,,1.0
+zfp616,Forepaw nail count,,1.0
+zfp616,CD11b-high cDC - % of cDC,,1.0
+zfp616,Click-evoked ABR threshold,hearing,0.0867347
+zfp616,Cartilage tissue,,1.0
+zfp616,Synechia,,1.0
+zfp616,CD11b-low cDC - % of cDC,,1.0
+zfp616,ANA classification,,1.0
+zfp616,Shape of vertebrae,,1.0
+zfp616,Brain,brain,1.0
+zfp616,Digit integrity,,0.0479743
+zfp616,Creatine kinase,blood,0.0932523
+zfp616,White Adipose Tissue,,1.0
+zfp616,Humerus,,1.0
+zfp616,Effector CD4+ NKT cells - % of CD4+ NKT cells,,1.0
+zfp616,Cerebellum,brain,1.0
+zfp616,KLRG1+ NK cells - % of CD45+,,1.0
+zfp616,Effector CD4- NKT cells - % of CD4- NKT cells,,1.0
+zfp616,Germinal centre B cells - % of B2 cells,,1.0
+zfp616,Resting CD4+ T helper cells - % of CD45+,cardiovascular,1.0
+zfp616,CD4+ T helper cells - % of CD4+,,1.0
+zfp616,Resting CD4+ NKT cells - % of CD45+,cardiovascular,1.0
+zfp616,Initial response to glucose challenge,brain,0.426985
+zfp616,Initial response to glucose challenge,blood,0.426985
+zfp616,CD8+ alpha beta T cell number,,1.0
+zfp616,CD11b-low cDC - % of CD45+,,1.0
+zfp616,Head coat/hair appearance,,1.0
+zfp616,Effector gd T cells - % of gd T cells,,1.0
+zfp616,Hemoglobin,blood,0.911407
+zfp616,Total B cells - % of CD45+,,1.0
+zfp616,Total DC - % of CD45+,,1.0
+zfp616,Respiratory Exchange Ratio,,0.982111
+zfp616,Retinal Blood Vessels Pattern,blood,1.0
+zfp616,Retinal Blood Vessels Pattern,eye_vision,1.0
+zfp616,Germinal centre B cells - % of CD45+,,1.0
+zfp616,Dorsal coat/hair presence,cardiovascular,1.0
+zfp616,Resting CD4+ NKT cells - % of CD45+,cardiovascular,1.0
+zfp616,Tremor,brain,1.0
+zfp616,Mature B cells (Hardy fraction F) - % of B220+,,1.0
+zfp616,Myeloid cells - % of CD45+,,1.0
+zfp616,Thymus,,1.0
+zfp616,Magnesium,blood,0.308675
+zfp616,Effector CD4+ NKT cells - % of CD45+,,1.0
+zfp616,Phosphorus,blood,0.0166649
+zfp616,Dorsal skin appearance,,1.0
+zfp616,Lens Opacity,eye_vision,1.0
+zfp616,Resting NK cells - % of CD45+,cardiovascular,1.0
+zfp616,Convulsions,,1.0
+zfp616,KLRG1+ CD4+ T helper cells - % of CD45+,,1.0
+zfp616,Limb coat/hair presence,cardiovascular,1.0
+zfp616,KLRG1+ Treg cells - % of Treg,,1.0
+zfp616,Total gd T cells - % of CD45+,,1.0
+zfp616,Blood vessel,blood,1.0
+zfp616,Effector Treg cells - % of Treg,,1.0
+zfp616,Triglycerides,blood,0.121556
+zfp616,External genitalia,,1.0
+zfp616,LDL-cholesterol,blood,0.138419
+zfp616,LDL-cholesterol,cardiovascular,0.138419
+zfp616,Limb coat/hair colour pattern,,1.0
+zfp616,Fat/Body weight,weight,0.449888
+zfp616,Total water intake,,0.144399
+zfp616,Spleen,,1.0
+zfp616,Hindpaw digit fusion,,1.0
+zfp616,Total B2 cells - % of CD45+,,1.0
+zfp616,Total CD4+ NKT cells - % of NKT cells,,1.0
+zfp616,CD8+ KLRG1+ alpha beta T cell percentage,,1.0
+zfp616,KLRG1+ gd T cells - % of CD45+,,1.0
+zfp616,Joints,,1.0
+zfp616,KLRG1+ CD4+ NKT cells - % of CD45+,,1.0
+zfp616,Head coat/hair presence,cardiovascular,1.0
+zfp616,Total protein,cardiovascular,0.454678
+zfp616,NK cell number,,1.0
+zfp616,Zygomatic bone,,1.0
+zfp616,Corneal opacity,eye_vision,1.0
+zfp616,Mature B cells (Hardy fraction F) - % of CD45+,,1.0
+zfp616,Viability Outcome,,1.0
+zfp616,HDL-cholesterol,blood,0.192444
+zfp616,HDL-cholesterol,cardiovascular,0.192444
+zfp616,Germinal centre B cells - % of B2 cells,,1.0
+zfp616,Follicular B cells - % of B2 cells,,1.0
+zfp616,Radius,,1.0
+zfp616,Effector NK cells - % of NK cells,,1.0
+zfp616,Total CD8+ T cells - % of CD45+,,1.0
+zfp616,CD4+ T helper cells - % of CD4+,,1.0
+zfp616,Gross Findings Female,,1.0
+zfp616,Germinal centre B cells - % of CD45+,,1.0
+zfp616,Albumin,blood,0.181805
+zfp616,Large Intestine,cardiovascular,1.0
+zfp616,Fusion between cornea and lens,eye_vision,1.0
+zfp616,Resting CD4- NKT cells - % of CD45+,cardiovascular,1.0
+zfp616,KLRG1+ CD4+ NKT cells - % of CD4+ NKT cells,,1.0
+zfp616,Limb grasping,brain,1.0
+zfp616,Plasmacytoid DC - % of DC,,1.0
+zfp616,Bulging eye,eye_vision,1.0
+zfp616,Mammary gland,,1.0
+zfp616,Total CD8+ T cells - % of ab T cells,,1.0
+zfp616,KLRG1+ CD4+ NKT cells - % of CD45+,,1.0
+zfp616,Effector CD8+ T cells - % of CD45+,,1.0
+zfp616,KLRG1+ mature NK cell percentage,,1.0
+zfp616,Resting CD8+ T cells - % of CD45+,cardiovascular,1.0
+zfp616,Eye,eye_vision,1.0
+zfp616,"18kHz-evoked ABR Threshold",hearing,0.0790816
+zfp616,Shape of ribs,,1.0
+zfp616,Effector CD4+ T helper cells - % of CD4+ T helper cells,,1.0
+zfp616,Resting gd T cells - % of CD45+,cardiovascular,1.0
+zfp616,Snout morphology,,0.0197186
+zfp616,Naive CD8+ T cells - % of CD8+,,1.0
+zfp616,Optic Disc,eye_vision,1.0
+zfp616,Effector gd cells - % of CD45+,,1.0
+zfp616,Pupil Shape,eye_vision,0.0883457
+zfp616,Effector NK cells - % of CD45+,,1.0
+zfp616,Mean cell hemoglobin concentration,blood,0.588418
+zfp616,KLRG1+ CD4- NKT cells - % of CD4- NKT cells,,1.0
+zfp616,KLRG1+ Treg cells - % of CD45+,,1.0
+zfp616,Alanine aminotransferase,blood,0.215699
+zfp616,Total CD4- NKT cells - % of NKT cells,,1.0
+zfp616,CD8+ CD44+ CD62L- alpha beta effector T cell number,,1.0
+zfp616,Follicular B cells - % of CD45+,,1.0
+zfp616,Ventral coat/hair appearance,,1.0
+zfp616,Total T cell number,,1.0
+zfp616,Total NK cells - % of CD45+,,1.0
+zfp616,Granulocytes - % of CD45+,,1.0
+zfp616,Fat mass,weight,0.805403
+zfp616,Head bobbing/circling,brain,1.0
+zfp616,Total T cells - % of CD45+,,1.0
+zfp616,Brainstem,brain,1.0
+zfp616,Brainstem,cardiovascular,1.0
+zfp616,KLRG1+ CD4+ T helper cells - % of CD4+ T helper cells,,0.0
+zfp616,Pituitary gland,,1.0
+zfp616,B cell number,,1.0
+zfp616,Total B cells - % of CD45+,,1.0
+zfp616,Total CD4+ T cells - % of ab T cells,,0.0
+zfp616,White blood cell count,blood,0.0801644
+zfp616,CD4+ alpha beta T cell number,,1.0
+zfp616,Femur,,1.0
+zfp616,Resting NK cells - % of NK cells,cardiovascular,1.0
+zfp616,Uterus,,1.0
+zfp616,Bone Mineral Content (excluding skull),,0.492666
+zfp616,Creatinine,blood,0.60328
+zfp616,Scapulae,,1.0
+zfp616,Chloride,blood,0.422
+zfp616,Immature B cells (Hardy fraction E) - % of B220+,,1.0
+zfp616,Trunk curl,brain,1.0
+zfp616,Macrophages - % of CD45+,,1.0
+zfp616,Transfer arousal,brain,1.0
+zfp616,Hypothalamus,brain,1.0
+zfp616,Paw footpad skin appearance,,1.0
+zfp616,"12kHz-evoked ABR Threshold",hearing,0.129114
+zfp616,Neutrophil number,blood,1.0
+zfp616,CD4+ T helper cells - % of CD45+,,1.0
+zfp616,Total CD4+ T cells - % of CD45+,,1.0
+zfp616,Skeletal muscle tissue,,1.0
+zfp616,Langerhans cell (LC) count,,1.0
+zfp616,Gross Findings Male,,1.0
+zfp616,Bone Mineral Density (excluding skull),,0.255471
+zfp616,Pupil Dilation,eye_vision,1.0
+zfp616,Adrenal Gland,,1.0
+zfp616,Alkaline phosphatase,blood,0.829389
+zfp616,Striatum,brain,1.0
+zfp616,Striatum,cardiovascular,1.0
+zfp616,Total gd T cells - % of CD45+,,1.0
+zfp616,CD4+ CD44+ CD62L- alpha beta effector T cell number,,1.0
+zfp616,Corneal vascularization,cardiovascular,1.0
+zfp616,Corneal vascularization,eye_vision,1.0
+zfp616,Conventional DC (cDC) - % of DC,,1.0
+zfp616,Effector NK cells - % of CD45+,,1.0
+zfp616,Hindpaw digit count,,1.0
+zfp616,Total CD8+ T cells - % of ab T cells,,1.0
+zfp616,Effector Treg cells - % of CD45+,,1.0
+zfp616,Pre-B cells (Hardy fraction D) - % of B220+,cardiovascular,1.0
+zfp616,Hindpaw digit morphology,,1.0
+zfp616,CD4+ CD25+ alpha beta regulatory T cell percentage,,1.0
+zfp616,Vibrissae size,,1.0
+zfp616,CD103+ CD11b-low cDC - % of CD45+,,1.0
+zfp616,Follicular B cells - % of CD45+,,1.0
+zfp616,Total B2 cells - % of CD45+,,1.0
+zfp616,Pupil Position,eye_vision,0.1043
+zfp616,CD11b-high cDC - % of CD45+,,1.0
+zfp616,Hindpaw morphology,,1.0
+zfp616,Pre-pro B cells (Hardy fraction A) - % of B220+,cardiovascular,1.0
+zfp616,KLRG1+ CD8+ T cells - % of CD45+,,1.0
+zfp616,KLRG1+ gd T cells - % of gd T cells,,1.0
+zfp616,Eyelid closure,eye_vision,1.0
+zfp616,Thyroxine,blood,0.445284
+zfp616,Total CD4+ T cells - % of ab T cells,,1.0
+zfp616,Plasmacytoid DC - % of DC,,1.0
+zfp616,Teeth,,0.024699
+zfp616,KLRG1+ NK cells - % of NK cells,,1.0
+zfp616,Ovary,,1.0
+zfp616,Pinna skin appearance,,1.0
+zfp616,CD4+ KLRG1+ alpha beta T cell percentage,,1.0
+zfp616,Effector CD8+ T cells - % of CD8+,,1.0
+zfp616,Pre-pro B cells (Hardy fraction A) - % of CD45+,cardiovascular,1.0
+zfp616,Resting NK cells - % of CD45+,cardiovascular,1.0
+zfp616,Red blood cell count,blood,0.98669
+zfp616,Resting CD4+ NKT cells - % of CD4+ NKT cells,cardiovascular,1.0
+zfp616,Thyroid gland,,0.580892
+zfp616,Scoliosis,,1.0
+zfp616,Plasmacytoid DC - % of CD45+,,1.0
+zfp616,Pancreas,,1.0
+zfp616,Eyelid morphology,eye_vision,1.0
+zfp616,Effector CD4- NKT cells - % of CD45+,,1.0
+Gna11,Vocalization,brain,1.0
+Gna11,Forelimb grip strength normalised against body weight,weight,0.61033
+Gna11,Forelimb grip strength normalised against body weight,cardiovascular,0.61033
+Gna11,Forelimb grip strength normalised against body weight,grip strength,0.61033
+Gna11,LVIDd,,0.00123815
+Gna11,% Pre-pulse inhibition - PPI2,cardiovascular,0.143488
+Gna11,% Pre-pulse inhibition - PPI2,hearing,0.143488
+Gna11,Percentage center movement time,,0.204493
+Gna11,Monocyte differential count,blood,0.861273
+Gna11,Head size,,1.0
+Gna11,Bulging eye,eye_vision,1.0
+Gna11,Lean mass,weight,0.638281
+Gna11,Mean corpuscular hemoglobin,blood,0.150283
+Gna11,Coat - color pattern - head,,1.0
+Gna11,Coat - hair distribution - back,cardiovascular,1.0
+Gna11,Viability Outcome,,1.0
+Gna11,Iris Pigmentation,eye_vision,1.0
+Gna11,Vibrissae - presence,cardiovascular,0.0295883
+Gna11,Unexpected behaviors,brain,1.0
+Gna11,Corneal vascularization,cardiovascular,1.0
+Gna11,Corneal vascularization,eye_vision,1.0
+Gna11,Periphery distance travelled,cardiovascular,0.6289
+Gna11,Unexpected behaviors,brain,1.0
+Gna11,Eye,eye_vision,1.0
+Gna11,Head bobbing,brain,1.0
+Gna11,Head bobbing,brain,1.0
+Gna11,Corneal opacity,eye_vision,1.0
+Gna11,End-Systolic Diameter,cardiovascular,0.242797
+Gna11,Urinary bladder,,1.0
+Gna11,Hindpaw - shape,,1.0
+Gna11,% Pre-pulse inhibition - PPI3,cardiovascular,0.000347297
+Gna11,% Pre-pulse inhibition - PPI3,hearing,0.000347297
+Gna11,LVIDs,,0.224954
+Gna11,Forelimb grip strength normalised against body weight,weight,0.00280957
+Gna11,Forelimb grip strength normalised against body weight,cardiovascular,0.00280957
+Gna11,Forelimb grip strength normalised against body weight,grip strength,0.00280957
+Gna11,Coat - color - abdomen,,1.0
+Gna11,Ears,,1.0
+Gna11,Forelimb and hindlimb grip strength measurement mean,cardiovascular,0.422499
+Gna11,Forelimb and hindlimb grip strength measurement mean,grip strength,0.422499
+Gna11,Periphery permanence time,,0.0438949
+Gna11,Fusion between cornea and lens,eye_vision,1.0
+Gna11,Upper teeth appearance,,1.0
+Gna11,Coat - hair distribution - abdomen,cardiovascular,1.0
+Gna11,% Pre-pulse inhibition - PPI1,cardiovascular,0.964498
+Gna11,% Pre-pulse inhibition - PPI1,hearing,0.964498
+Gna11,Startle response,brain,1.0
+Gna11,Startle response,cardiovascular,1.0
+Gna11,Startle response,hearing,1.0
+Gna11,Fibula,,1.0
+Gna11,Periphery permanence time,,0.249415
+Gna11,Click-evoked ABR threshold,hearing,0.026087
+Gna11,LVAWs,,0.571468
+Gna11,Center distance travelled,cardiovascular,0.0341827
+Gna11,Vibrissae - appearance,,0.0
+Gna11,Teeth presence,cardiovascular,1.0
+Gna11,Lens,eye_vision,1.0
+Gna11,Large Unstained Cell (LUC) count,cardiovascular,0.169425
+Gna11,Mouth morphology,,1.0
+Gna11,Center average speed,,0.801884
+Gna11,Number of center entries,,0.0948751
+Gna11,Fusion of vertebrae,,0.0000000744705
+Gna11,Latency to center entry,,0.0311535
+Gna11,Red blood cell distribution width,blood,0.00000000118803
+Gna11,Red blood cell distribution width,cardiovascular,0.00000000118803
+Gna11,Forelimb and hindlimb grip strength normalised against body weight,weight,0.979877
+Gna11,Forelimb and hindlimb grip strength normalised against body weight,cardiovascular,0.979877
+Gna11,Forelimb and hindlimb grip strength normalised against body weight,grip strength,0.979877
+Gna11,Red blood cell count,blood,0.00000000153714
+Gna11,Trunk curl,brain,1.0
+Gna11,Hindlimb digit - number,,1.0
+Gna11,Tremor,brain,1.0
+Gna11,Teeth presence,cardiovascular,1.0
+Gna11,Pancreas,,1.0
+Gna11,Retinal Blood Vessels,blood,1.0
+Gna11,Retinal Blood Vessels,eye_vision,1.0
+Gna11,Neutrophil cell count,blood,0.0608982
+Gna11,Coat - hair distribution - abdomen,cardiovascular,1.0
+Gna11,Respiration Rate,,0.581213
+Gna11,Skull shape,,0.0738678
+Gna11,Coat - color - abdomen,,1.0
+Gna11,Humerus,,1.0
+Gna11,Center permanence time,,0.0816783
+Gna11,"18kHz-evoked ABR Threshold",hearing,0.030303
+Gna11,Center average speed,,0.898473
+Gna11,Bone Mineral Density (excluding skull),,0.0187227
+Gna11,Percentage center time,,0.0823651
+Gna11,Vocalization,brain,1.0
+Gna11,Whole arena average speed,brain,0.356127
+Gna11,Lens Opacity,eye_vision,1.0
+Gna11,Cornea,eye_vision,1.0
+Gna11,BMC/Body weight,weight,0.0254879
+Gna11,Eyelid closure,eye_vision,1.0
+Gna11,Zygomatic bone,,1.0
+Gna11,Coat - color - back,,1.0
+Gna11,"30kHz-evoked ABR Threshold",hearing,0.0394737
+Gna11,Hindlimb digit - size,,1.0
+Gna11,Lower teeth appearance,,0.0247054
+Gna11,Percentage center time,,0.110511
+Gna11,"12kHz-evoked ABR Threshold",hearing,0.0304348
+Gna11,Coat - color pattern - head,,1.0
+Gna11,Coat - color pattern - abdomen,,0.0623331
+Gna11,Response amplitude - S,brain,0.971349
+Gna11,Limb grasp,brain,1.0
+Gna11,Shape of vertebrae,,1.0
+Gna11,Activity (body position),,1.0
+Gna11,Tail - length,,1.0
+Gna11,Iris/Pupil,eye_vision,1.0
+Gna11,Hindlimbs - shape,,1.0
+Gna11,Pupil Position,eye_vision,1.0
+Gna11,Fat mass,weight,0.919882
+Gna11,Forelimb and hindlimb grip strength normalised against body weight,weight,0.489503
+Gna11,Forelimb and hindlimb grip strength normalised against body weight,cardiovascular,0.489503
+Gna11,Forelimb and hindlimb grip strength normalised against body weight,grip strength,0.489503
+Gna11,Mean platelet volume,blood,0.473537
+Gna11,Forelimb grip strength measurement mean,cardiovascular,0.0232458
+Gna11,Forelimb grip strength measurement mean,grip strength,0.0232458
+Gna11,Bone Mineral Content (excluding skull),,0.0020718
+Gna11,Coat - color pattern - abdomen,,0.0420216
+Gna11,Retina (combined),eye_vision,1.0
+Gna11,LVPWd,,0.288554
+Gna11,Gait,brain,1.0
+Gna11,"24kHz-evoked ABR Threshold",hearing,0.0262009
+Gna11,Clavicle,,1.0
+Gna11,Mean cell hemoglobin concentration,blood,0.364285
+Gna11,Whole arena resting time,brain,0.0854472
+Gna11,Whole arena resting time,cardiovascular,0.0854472
+Gna11,Stomach,cardiovascular,1.0
+Gna11,Center resting time,cardiovascular,0.295698
+Gna11,Large Unstained Cell (LUC) differential count,cardiovascular,0.367344
+Gna11,Hindpaw - shape,,1.0
+Gna11,Mouth morphology,,1.0
+Gna11,Femur,,1.0
+Gna11,Syndactylism,,1.0
+Gna11,Tremor,brain,1.0
+Gna11,Mammary gland,,1.0
+Gna11,Prostate,cardiovascular,1.0
+Gna11,Periphery distance travelled,cardiovascular,0.723107
+Gna11,Tail - length,,1.0
+Gna11,Pupil Light Response,brain,1.0
+Gna11,Pupil Light Response,eye_vision,1.0
+Gna11,Tibia,,1.0
+Gna11,LVPWs,,0.580496
+Gna11,Lymphocyte cell count,blood,0.142143
+Gna11,Adrenal gland,,1.0
+Gna11,Stroke Volume,cardiovascular,0.00595204
+Gna11,Fasted blood glucose concentration,blood,0.00054066
+Gna11,Fasted blood glucose concentration,cardiovascular,0.00054066
+Gna11,Fat/Body weight,weight,0.590831
+Gna11,Persistence of hyaloid vascular system,cardiovascular,1.0
+Gna11,Aggression,brain,1.0
+Gna11,Tail - morphology,,1.0
+Gna11,Digit integrity,,0.182436
+Gna11,Optic Disc,eye_vision,1.0
+Gna11,Initial response to glucose challenge,brain,0.624429
+Gna11,Initial response to glucose challenge,blood,0.624429
