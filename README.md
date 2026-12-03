@@ -20,7 +20,7 @@ IMPC_schema_firstdraft.drawio
 impc_db_schema_diagram.png consists the database schema 
 impc_db_schema_scripts.sql
 
-Scripts/ Querying Folder:
+Scripts and Querying Folder:
 bespoke.csv.csv
 disease.csv.csv
 parameters_and_parameter_groups.csv.csv
